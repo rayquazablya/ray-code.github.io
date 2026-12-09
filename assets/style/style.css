@@ -970,10 +970,12 @@ textarea.textarea-comment {
 }
 
 .portfolio-item__interface .button {
-    display: block;
+    display: flex;
     transition: 0.3s ease;
     position: relative;
     z-index: 3;
+    align-items: center;
+    justify-content: center;
 }
 
 .portfolio-title {
