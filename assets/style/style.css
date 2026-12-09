@@ -887,7 +887,7 @@ textarea.textarea-comment {
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url(./img/link-out-svgrepo-com.svg);
+    background-image: url(../img/link-out-svgrepo-com.svg);
     position: relative;
     margin-left: 5px;
     transition: 0.3s ease;
@@ -903,7 +903,7 @@ textarea.textarea-comment {
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url(./img/eye-open-svgrepo-com.svg) !important;
+    background-image: url(../img/eye-open-svgrepo-com.svg) !important;
     position: relative;
     margin-left: 5px;
     transition: 0.3s ease;
