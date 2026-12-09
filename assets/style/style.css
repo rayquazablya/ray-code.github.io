@@ -887,7 +887,7 @@ textarea.textarea-comment {
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url('../img/link-out-svgrepo-com.svg');
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/d6af2d79e78e98344ceef7566a230afd3a4d54a6/img/link-out-svgrepo-com.svg');
     position: relative;
     margin-left: 5px;
     transition: 0.3s ease;
@@ -903,7 +903,23 @@ textarea.textarea-comment {
     background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
-    background-image: url('../img/eye-open-svgrepo-com.svg') !important;
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/d6af2d79e78e98344ceef7566a230afd3a4d54a6/img/eye-open-svgrepo-com.svg') !important;
+    position: relative;
+    margin-left: 5px;
+    transition: 0.3s ease;
+}
+
+.portfolio-item__interface .button.portfolio-preview-button.active::after {
+    content: "";
+    display: inline-block;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/d6af2d79e78e98344ceef7566a230afd3a4d54a6/img/eye-slashed-svgrepo-com.svg') !important;
     position: relative;
     margin-left: 5px;
     transition: 0.3s ease;
