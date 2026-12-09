@@ -1758,6 +1758,9 @@ a.dropdown-item:hover {
 }
 
 @media (max-width: 768px) {
+    .all-reviews-link {
+      width: 100%;
+  }
     .modal-review-buttons .button {
         font-size: 16px;
     }
