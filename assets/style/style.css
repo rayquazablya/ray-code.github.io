@@ -1076,6 +1076,8 @@ textarea.textarea-comment {
         justify-self: end;
         bottom: 0px;
     }
+    .bottom-copy::before {
+        width: calc(100% - 40px) !;
 }
 
 
@@ -1693,7 +1695,7 @@ a.dropdown-item:hover {
 
 @media (max-width: 991px) {
     .bottom-page {
-      background: radial-gradient(circle at 50% 67vh, #ff096fc2 -9%, #101010 34%) !important;
+      background: radial-gradient(circle at 50% 77vh, #ff096fc2 -9%, #101010 34%) !important;
   }
     .review-add .add-text {
         white-space: normal;
@@ -2198,8 +2200,14 @@ a.dropdown-item:hover {
     position: absolute;
     z-index: 0;
     background: linear-gradient(45deg, transparent 15%, #ff589ac2 50%, transparent 85%);
-    width: 100%;
+    width: calc(100% - 300px);
     height: 1px;
+}
+
+@media (max-width: 400px) {
+  .bottom-copy::before {
+      background: linear-gradient(45deg, transparent 0%, #ff589ac2 50%, transparent 0%) !important;
+  }
 }
 
 .bottom-item {
