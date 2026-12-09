@@ -1878,6 +1878,9 @@ a.dropdown-item:hover {
 }
 
 @media (max-width: 767px) {
+    .hide-info {
+      filter: none !important;
+    }
     .item-title {
         padding: 0;
         border: 0;
