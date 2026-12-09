@@ -198,6 +198,7 @@ body {
 }
 
 .logo {
+    user-select: none;
     font-family: "Zen Dots";
     color: #ffffff;
 }
