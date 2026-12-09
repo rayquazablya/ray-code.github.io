@@ -2047,7 +2047,8 @@ a.dropdown-item:hover {
    ========================================================== */
 
 .bottom-page {
-    background: rgb(16 16 16);
+    /* background: rgb(16 16 16); */
+    background: radial-gradient(circle at 50% 147%, #ff096fc2 -9%, #101010 34%);
     color: #cdcdcd;
     margin-top: 3rem;
     position: relative;
@@ -2115,8 +2116,26 @@ a.dropdown-item:hover {
 }
 
 .bottom-copy {
-    color: #4d5359;
+    color: #ffffff;
     font-family: "Zen Dots";
+    position: relative;
+    background: black;
+}
+
+.bottom-copy center {
+    position: relative;
+    z-index: 2;
+    padding: 5px;
+    text-shadow: 0 0 10px #ff0064;
+}
+
+.bottom-copy::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    background: linear-gradient(45deg, transparent 25%, #ff589a9e, transparent 70%);
+    width: 100%;
+    height: 1px;
 }
 
 .bottom-item {
