@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-const API_BASE = 'https://api.ray-code.space';
+const API_BASE = 'https://ray-code-server.vercel.app';
 const API_URL = `${API_BASE}/api/request`;
 
 const submitBtn = document.getElementById('submit-request');
