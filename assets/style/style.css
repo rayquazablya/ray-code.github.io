@@ -1637,6 +1637,9 @@ a.dropdown-item:hover {
 }
 
 @media (max-width: 991px) {
+    .bottom-page {
+      background: radial-gradient(circle at 50% 60vw, #ff096fc2 -9%, #101010 34%);
+  }
     .review-add .add-text {
         white-space: normal;
     }
@@ -2051,7 +2054,7 @@ a.dropdown-item:hover {
 
 .bottom-page {
     /* background: rgb(16 16 16); */
-    background: radial-gradient(circle at 50% 147%, #ff096fc2 -9%, #101010 34%);
+    background: radial-gradient(circle at 50% 39vw, #ff096fc2 -9%, #101010 34%);
     color: #cdcdcd;
     margin-top: 3rem;
     position: relative;
