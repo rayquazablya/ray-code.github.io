@@ -877,6 +877,10 @@ textarea.textarea-comment {
     display: none;
 }
 
+.portfolio-item:hover .button::after {
+    filter: invert(1);
+}
+
 .portfolio-item__interface .button::after {
     content: "";
     display: inline-block;
