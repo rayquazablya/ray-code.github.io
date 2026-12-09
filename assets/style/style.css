@@ -877,6 +877,38 @@ textarea.textarea-comment {
     display: none;
 }
 
+.portfolio-item__interface .button::after {
+    content: "";
+    display: inline-block;
+    min-width: 15px;
+    min-height: 15px;
+    width: 15px;
+    height: 15px;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-image: url(./img/link-out-svgrepo-com.svg);
+    position: relative;
+    margin-left: 5px;
+    transition: 0.3s ease;
+}
+
+.portfolio-item__interface .button.portfolio-preview-button::after {
+    content: "";
+    display: inline-block;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-image: url(./img/eye-open-svgrepo-com.svg) !important;
+    position: relative;
+    margin-left: 5px;
+    transition: 0.3s ease;
+}
+
 .portfolio-preview-button.active + .portfolio-preview {
     display: block !important;
 }
