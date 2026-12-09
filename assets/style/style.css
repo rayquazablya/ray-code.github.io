@@ -1638,7 +1638,7 @@ a.dropdown-item:hover {
 
 @media (max-width: 991px) {
     .bottom-page {
-      background: radial-gradient(circle at 50% 67vh, #ff096fc2 -9%, #101010 34%);
+      background: radial-gradient(circle at 50% 67vh, #ff096fc2 -9%, #101010 34%) !important;
   }
     .review-add .add-text {
         white-space: normal;
