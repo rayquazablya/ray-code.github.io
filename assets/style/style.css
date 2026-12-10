@@ -1128,8 +1128,7 @@ textarea.textarea-comment {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    margin-top: 20px;
+    margin-top: 0px;
 }
 
 .portfolio-dots {
