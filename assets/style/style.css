@@ -829,7 +829,6 @@ textarea.textarea-comment {
 .portfolio-block {
     --glow-1: #ffe609cc;
     --glow-2: #ff096fcc;
-    overflow: hidden;
 }
 
 .portfolio-glow-layer {
@@ -849,7 +848,7 @@ textarea.textarea-comment {
     filter: blur(120px);
     opacity: 0.85;
     pointer-events: none;
-    transition: background-color 0.85s ease, transform 0.85s ease, opacity 0.6s ease;
+    transition: 0.3s ease;
     will-change: background-color;
 }
 
@@ -876,7 +875,7 @@ textarea.textarea-comment {
 .portfolio-slider {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -903,26 +902,19 @@ textarea.textarea-comment {
     background-size: cover;
     background-position: top center;
     background-color: #101010;
-    border-radius: 14px;
-    border: 1px solid rgb(54, 54, 54);
+    border-radius: 20px;
     position: relative;
     scroll-snap-align: center;
     transform: scale(0.88);
     opacity: 0.42;
     filter: saturate(0.75);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.45s ease,
-                filter 0.45s ease,
-                border-color 0.45s ease,
-                box-shadow 0.45s ease;
+    transition: 0.3s ease;
 }
 
 .portfolio-item.is-active {
     transform: scale(1);
     opacity: 1;
     filter: saturate(1);
-    border-color: rgba(255, 255, 255, 0.28);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     z-index: 2;
 }
 
@@ -939,7 +931,7 @@ textarea.textarea-comment {
     height: 100%;
     width: 100%;
     padding: 10px;
-    border-radius: 13px;
+    border-radius: 30px;
     display: flex;
     flex-direction: column;
     justify-content: end;
@@ -954,7 +946,7 @@ textarea.textarea-comment {
     height: 100%;
     top: 0;
     left: 0;
-    border-radius: 14px;
+    border-radius: 20px;
     overflow-y: scroll;
     display: none;
 }
