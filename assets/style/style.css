@@ -881,57 +881,55 @@ textarea.textarea-comment {
         position: absolute;
         background: linear-gradient(90deg, black 0%, transparent 5%, transparent 95%, black 100%);
         top: 0;
+        z-index: 4;
         pointer-events: none;
     }   
 }
 
 .portfolio-slider {
-    display: flex;
-    align-items: center;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding: 20px calc(50% - min(340px, 30vw));
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    position: relative;
+    width: 100%;
+    height: clamp(340px, 31vw, 480px);
+    overflow: hidden;
     cursor: grab;
-}
-
-.portfolio-slider::-webkit-scrollbar {
-    display: none;
+    user-select: none;
+    touch-action: pan-y;
 }
 
 .portfolio-slider.is-dragging {
     cursor: grabbing;
-    scroll-behavior: auto;
-    scroll-snap-type: none;
 }
 
 .portfolio-item {
-    flex: 0 0 min(680px, 60vw);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(680px, 60vw);
     height: clamp(300px, 28vw, 440px);
     background-repeat: no-repeat;
     background-size: cover;
     background-position: top center;
     background-color: #101010;
     border-radius: 10px;
-    position: relative;
-    scroll-snap-align: center;
-    transform: scale(0.88);
     opacity: 0.42;
     filter: saturate(0.75);
+    will-change: transform, opacity;
+    transition: 0.3s ease;
+}
+
+.portfolio-slider.is-dragging .portfolio-item {
     transition: 0.3s ease;
 }
 
 .portfolio-item.is-active {
-    transform: scale(1);
     opacity: 1;
     filter: saturate(1);
-    z-index: 2;
+    z-index: 3;
 }
 
 .portfolio-item:not(.is-active) {
     cursor: pointer;
+    z-index: 1;
 }
 
 .portfolio-item:not(.is-active) .portfolio-item__interface {
@@ -1941,14 +1939,12 @@ a.dropdown-item:hover {
         width: 100%;
     }
     .portfolio-slider {
-        gap: 14px;
-        padding: 12px 0;
+        height: max(260px, 62vw);
     }
     .portfolio-item {
-        flex: 0 0 100%;
+        width: 85vw;
         height: 56vw;
         min-height: 230px;
-        transform: scale(0.92);
     }
     .portfolio-glow {
         width: 55vw;
