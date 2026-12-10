@@ -875,7 +875,6 @@ textarea.textarea-comment {
 .portfolio-slider {
     display: flex;
     align-items: center;
-    gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
@@ -902,7 +901,7 @@ textarea.textarea-comment {
     background-size: cover;
     background-position: top center;
     background-color: #101010;
-    border-radius: 20px;
+    border-radius: 10px;
     position: relative;
     scroll-snap-align: center;
     transform: scale(0.88);
@@ -931,7 +930,7 @@ textarea.textarea-comment {
     height: 100%;
     width: 100%;
     padding: 10px;
-    border-radius: 30px;
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
     justify-content: end;
@@ -946,7 +945,7 @@ textarea.textarea-comment {
     height: 100%;
     top: 0;
     left: 0;
-    border-radius: 20px;
+    border-radius: 10px;
     overflow-y: scroll;
     display: none;
 }
