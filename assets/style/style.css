@@ -1193,6 +1193,144 @@ textarea.textarea-comment {
 
 
 
+
+/* ==========================================================
+   Portfolio Page (отдельная страница portfolio.html)
+   ========================================================== */
+
+#portfolio-page .portfolio {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+}
+
+#portfolio-page .portfolio-item {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: none;
+    width: calc(50% - 10px);
+    height: 25vw;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid rgb(54, 54, 54);
+    transform: none;
+    opacity: 1;
+    filter: none;
+    cursor: default;
+    will-change: auto;
+    transition: none;
+}
+
+#portfolio-page .portfolio-item__interface {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    pointer-events: auto !important;
+    overflow: visible;
+    transition: 0.3s ease;
+    opacity: 1;
+}
+
+#portfolio-page .portfolio-item__interface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9px;
+    background: linear-gradient(0deg, #000000, #10101080);
+    opacity: 1;
+    transition: 0.5s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#portfolio-page .portfolio-item__interface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9px;
+    background: linear-gradient(0deg, #101010cc, #10101000, #10101000);
+    opacity: 0;
+    transition: 0.4s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#portfolio-page .portfolio-item:hover .portfolio-item__interface::before {
+    opacity: 0;
+}
+
+#portfolio-page .portfolio-item:hover .portfolio-item__interface::after {
+    opacity: 1;
+}
+
+#portfolio-page .portfolio-title {
+    z-index: 3;
+    position: relative;
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #fff;
+    font-weight: 500;
+    opacity: 1;
+    max-width: 100%;
+    text-wrap: wrap;
+    overflow-x: visible;
+    transition: 0.3s ease;
+}
+
+#portfolio-page .portfolio-item:hover .portfolio-title {
+    opacity: 0;
+}
+
+#portfolio-page .portfolio-item__interface .button {
+    padding: 10px 20px !important;
+}
+
+#portfolio-page .portfolio-item__interface .button::after {
+    margin-left: 5px;
+}
+
+#portfolio-page .portfolio-item:hover .button {
+    background: none !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+#portfolio-page .portfolio-item:hover .button::after {
+    filter: invert(1);
+}
+
+#portfolio-page .portfolio-item__interface .button.portfolio-preview-button::after,
+#portfolio-page .portfolio-item__interface .button.portfolio-preview-button.active::after {
+    content: "";
+    margin-left: 5px;
+}
+
+@media (max-width: 768px) {
+    #portfolio-page .portfolio-item {
+        width: 100%;
+        height: 52vw;
+        min-height: 0;
+    }
+}
+
+
+
+
+
+
+
+
 .reviews {
     display: flex;
     gap: 20px;
