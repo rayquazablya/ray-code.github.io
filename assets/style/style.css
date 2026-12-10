@@ -936,6 +936,7 @@ textarea.textarea-comment {
     justify-content: end;
     transition: 0.3s ease;
     opacity: 1;
+    overflow: hidden;
 }
 
 .portfolio-preview {
@@ -950,7 +951,7 @@ textarea.textarea-comment {
     display: none;
 }
 
-.portfolio-item:hover .button::after {
+.portfolio-item .button:hover::after {
     filter: invert(1);
 }
 
@@ -1088,7 +1089,7 @@ textarea.textarea-comment {
     align-content: center;
 }
 
-.portfolio-item:hover .button {
+.portfolio-item .button:hover {
     background: none !important;
     color: #fff !important;
     box-shadow: none !important;
@@ -1114,18 +1115,6 @@ textarea.textarea-comment {
   transition: 0.4s ease;
   pointer-events: none;
   z-index: 2;
-}
-
-.portfolio-item:hover .portfolio-title {
-    opacity: 0;
-}
-
-.portfolio-item:hover .portfolio-item__interface::before {
-    opacity: 0;
-}
-
-.portfolio-item:hover .portfolio-item__interface::after {
-    opacity: 1;
 }
 
 .portfolio-slider-nav {
