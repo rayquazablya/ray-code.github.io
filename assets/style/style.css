@@ -1073,6 +1073,12 @@ textarea.textarea-comment {
     padding: 10px;
     border-radius: 10px;
     border-top: 1px solid #ffffff50;
+    transition: 0.3s ease;
+    transform: translateY(100%);
+}
+
+.portfolio-item.is-active .portfolio-glass {
+    transform: translateY(0px);
 }
 
 .portfolio-title {
