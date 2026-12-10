@@ -1077,7 +1077,8 @@ textarea.textarea-comment {
         bottom: 0px;
     }
     .bottom-copy::before {
-        width: calc(100% - 40px) !;
+        width: calc(100% - 40px) !important;
+    Ъ
 }
 
 
