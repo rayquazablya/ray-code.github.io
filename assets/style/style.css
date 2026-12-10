@@ -1076,6 +1076,11 @@ textarea.textarea-comment {
     z-index: 3;
     align-items: center;
     justify-content: center;
+    padding: 10px !important;
+}
+
+.title-without-btn .portfolio-title {
+    max-width: 100% !important;
 }
 
 .portfolio-glass {
