@@ -966,12 +966,10 @@ textarea.textarea-comment {
     background-repeat: no-repeat;
     background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/d6af2d79e78e98344ceef7566a230afd3a4d54a6/img/link-out-svgrepo-com.svg');
     position: relative;
-    margin-left: 5px;
     transition: 0.3s ease;
 }
 
 .portfolio-item__interface .button.portfolio-preview-button::after {
-    content: "";
     display: inline-block;
     min-width: 18px !important;
     min-height: 18px !important;
@@ -982,12 +980,10 @@ textarea.textarea-comment {
     background-repeat: no-repeat;
     background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/d6af2d79e78e98344ceef7566a230afd3a4d54a6/img/eye-open-svgrepo-com.svg') !important;
     position: relative;
-    margin-left: 5px;
     transition: 0.3s ease;
 }
 
 .portfolio-item__interface .button.portfolio-preview-button.active::after {
-    content: "";
     display: inline-block;
     min-width: 18px !important;
     min-height: 18px !important;
@@ -998,7 +994,6 @@ textarea.textarea-comment {
     background-repeat: no-repeat;
     background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/d6af2d79e78e98344ceef7566a230afd3a4d54a6/img/eye-slashed-svgrepo-com.svg') !important;
     position: relative;
-    margin-left: 5px;
     transition: 0.3s ease;
 }
 
@@ -1071,15 +1066,26 @@ textarea.textarea-comment {
     justify-content: center;
 }
 
+.portfolio-glass {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 10px;
+    border-top: 1px solid #ffffff50;
+}
+
 .portfolio-title {
     z-index: 3;
     position: relative;
-    margin-bottom: 20px;
     font-size: 20px;
     color: #fff;
     font-weight: 500;
     opacity: 1;
     transition: 0.3s ease;
+    max-width: calc(100% - 47px);
+    text-wrap: nowrap;
+    overflow-x: hidden;
+    align-content: center;
 }
 
 .portfolio-item:hover .button {
