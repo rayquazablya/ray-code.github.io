@@ -684,13 +684,66 @@ document.addEventListener('DOMContentLoaded', () => {
   const slider = document.getElementById('portfolio-slider');
   if (!block || !slider) return;
 
-  const slides = Array.from(slider.querySelectorAll('.portfolio-item'));
-  const prevBtn = block.querySelector('.portfolio-prev');
-  const nextBtn = block.querySelector('.portfolio-next');
-  const dotsContainer = document.getElementById('portfolio-dots');
+  const originalSlides = Array.from(slider.querySelectorAll('.portfolio-item'));
+  const realCount = originalSlides.length;
+  if (realCount === 0) return;
 
-  let activeIndex = 0;
+  const dotsContainer = document.getElementById('portfolio-dots');
+  const cloneCount = Math.min(2, realCount);
+
+  // Проставляем реальные индексы оригиналам
+  originalSlides.forEach((slide, idx) => {
+    slide.dataset.realIndex = String(idx);
+  });
+
+  // Создаём клоны по краям для бесшовного круга
+  const createClone = (sourceSlide, realIndex) => {
+    const clone = sourceSlide.cloneNode(true);
+    clone.classList.remove('is-active');
+    clone.dataset.clone = 'true';
+    clone.dataset.realIndex = String(realIndex);
+    return clone;
+  };
+
+  const prependFragment = document.createDocumentFragment();
+  for (let i = realCount - cloneCount; i < realCount; i++) {
+    prependFragment.appendChild(createClone(originalSlides[i], i));
+  }
+  slider.insertBefore(prependFragment, slider.firstChild);
+
+  const appendFragment = document.createDocumentFragment();
+  for (let i = 0; i < cloneCount; i++) {
+    appendFragment.appendChild(createClone(originalSlides[i], i));
+  }
+  slider.appendChild(appendFragment);
+
+  const allSlides = Array.from(slider.querySelectorAll('.portfolio-item'));
+  let activeDomIndex = cloneCount; // старт на первом реальном слайде
+  let activeRealIndex = 0;
   const colorCache = new Map();
+
+  // Предпросмотр (делегирование, чтобы работал и на клонах)
+  slider.addEventListener('click', (e) => {
+    const btn = e.target.closest('.portfolio-preview-button');
+    if (!btn) return;
+    const slide = btn.closest('.portfolio-item');
+    if (!slide || !slide.classList.contains('is-active')) return;
+
+    e.preventDefault();
+    btn.classList.toggle('active');
+    const interfaceEl = btn.closest('.portfolio-item__interface');
+    const title = interfaceEl?.querySelector('.portfolio-title');
+
+    if (btn.classList.contains('active')) {
+      if (title) title.style.display = 'none';
+      btn.textContent = 'Закрыть предпросмотр';
+      interfaceEl.classList.add('active');
+    } else {
+      if (title) title.style.display = '';
+      btn.textContent = 'Посмотреть';
+      interfaceEl.classList.remove('active');
+    }
+  });
 
   function rgbToHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
@@ -724,7 +777,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const parts = attr.split(',').map((s) => s.trim());
       return [parts[0], parts[1]];
     }
-    return ['#ffe609cc', '#ff096fcc'];
+    return ['hsla(24, 100%, 50%, 0.85)', 'hsla(337, 100%, 51%, 0.85)'];
   }
 
   function extractTwoGlowColors(imgSrc, fallbackAttr) {
@@ -793,8 +846,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }))
             .sort((a, b) => b.score - a.score);
 
-          let glow1 = 'hsla(35, 90%, 55%, 0.85)';
-          let glow2 = 'hsla(275, 80%, 58%, 0.85)';
+          let glow1 = 'hsla(24, 100%, 50%, 0.85)';
+          let glow2 = 'hsla(337, 100%, 51%, 0.85)';
 
           if (ranked.length > 0) {
             const c1 = ranked[0];
@@ -835,86 +888,138 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  async function updateGlowForSlide(index) {
-    const slide = slides[index];
+  async function updateGlowForSlide(realIndex) {
+    const slide = originalSlides[realIndex];
     if (!slide) return;
-    const imgSrc = slide.dataset.img;
-    const [c1, c2] = await extractTwoGlowColors(imgSrc, slide.dataset.glowFallback);
+    const [c1, c2] = await extractTwoGlowColors(slide.dataset.img, slide.dataset.glowFallback);
 
-    if (activeIndex === index) {
+    if (activeRealIndex === realIndex) {
       block.style.setProperty('--glow-1', c1);
       block.style.setProperty('--glow-2', c2);
     }
   }
 
-  const dots = slides.map((_, idx) => {
+  // Точки пагинации только для реальных слайдов
+  const dots = originalSlides.map((_, idx) => {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'portfolio-dot' + (idx === 0 ? ' is-active' : '');
     dot.setAttribute('aria-label', `Слайд ${idx + 1}`);
-    dot.addEventListener('click', () => goToSlide(idx));
+    dot.addEventListener('click', () => scrollToDomIndex(cloneCount + idx, true));
     dotsContainer?.appendChild(dot);
     return dot;
   });
 
-  function setActive(index) {
-    if (index < 0 || index >= slides.length) return;
-    activeIndex = index;
-
-    slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
-
-    if (prevBtn) prevBtn.disabled = index === 0;
-    if (nextBtn) nextBtn.disabled = index === slides.length - 1;
-
-    updateGlowForSlide(index);
+  function getTargetScrollLeft(domIndex) {
+    const target = allSlides[domIndex];
+    return target.offsetLeft - (slider.clientWidth - target.offsetWidth) / 2;
   }
 
-  function goToSlide(index) {
-    const clamped = Math.max(0, Math.min(slides.length - 1, index));
-    const target = slides[clamped];
-    const scrollLeft = target.offsetLeft - (slider.clientWidth - target.offsetWidth) / 2;
-    slider.scrollTo({ left: scrollLeft, behavior: 'smooth' });
-    setActive(clamped);
+  function setActiveByDomIndex(domIndex) {
+    const slide = allSlides[domIndex];
+    if (!slide) return;
+
+    const realIndex = Number(slide.dataset.realIndex);
+    const domChanged = domIndex !== activeDomIndex;
+    const realChanged = realIndex !== activeRealIndex;
+
+    activeDomIndex = domIndex;
+    activeRealIndex = realIndex;
+
+    if (domChanged) {
+      allSlides.forEach((s, i) => s.classList.toggle('is-active', i === domIndex));
+    }
+    if (realChanged) {
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === realIndex));
+      updateGlowForSlide(realIndex);
+    }
   }
 
-  let scrollTimer;
+  function jumpInstantToDomIndex(domIndex) {
+    slider.style.scrollSnapType = 'none';
+    slider.style.scrollBehavior = 'auto';
+    slider.scrollLeft = getTargetScrollLeft(domIndex);
+    setActiveByDomIndex(domIndex);
+    void slider.offsetWidth;
+    slider.style.scrollSnapType = '';
+    slider.style.scrollBehavior = '';
+  }
+
+  function scrollToDomIndex(domIndex, smooth = true) {
+    if (!smooth) {
+      jumpInstantToDomIndex(domIndex);
+      return;
+    }
+    slider.scrollTo({
+      left: getTargetScrollLeft(domIndex),
+      behavior: 'smooth'
+    });
+    setActiveByDomIndex(domIndex);
+  }
+
+  function findClosestDomIndex() {
+    const center = slider.scrollLeft + slider.clientWidth / 2;
+    let closestIdx = activeDomIndex;
+    let minDist = Infinity;
+
+    for (let i = 0; i < allSlides.length; i++) {
+      const s = allSlides[i];
+      const slideCenter = s.offsetLeft + s.offsetWidth / 2;
+      const dist = Math.abs(center - slideCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = i;
+      }
+    }
+    return closestIdx;
+  }
+
+  function normalizeLoopPosition() {
+    if (activeDomIndex < cloneCount || activeDomIndex >= cloneCount + realCount) {
+      const targetRealDomIndex = cloneCount + activeRealIndex;
+      jumpInstantToDomIndex(targetRealDomIndex);
+    }
+  }
+
+  // Мгновенное обновление при прокрутке (без задержки)
+  let rafId = null;
+  let settleTimer = null;
+  let isDown = false;
+
   slider.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      const center = slider.scrollLeft + slider.clientWidth / 2;
-      let closestIdx = 0;
-      let minDist = Infinity;
-
-      slides.forEach((slide, i) => {
-        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-        const dist = Math.abs(center - slideCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = i;
+    if (!rafId) {
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const closest = findClosestDomIndex();
+        if (closest !== activeDomIndex) {
+          setActiveByDomIndex(closest);
         }
       });
+    }
 
-      if (closestIdx !== activeIndex) setActive(closestIdx);
-    }, 60);
+    clearTimeout(settleTimer);
+    if (!isDown) {
+      settleTimer = setTimeout(normalizeLoopPosition, 90);
+    }
   }, { passive: true });
 
-  slides.forEach((slide, idx) => {
+  // Клик по боковому слайду плавно центрирует его
+  allSlides.forEach((slide, domIdx) => {
     slide.addEventListener('click', (e) => {
-      if (idx !== activeIndex) {
+      if (domIdx !== activeDomIndex) {
         e.preventDefault();
-        goToSlide(idx);
+        scrollToDomIndex(domIdx, true);
       }
     });
   });
 
-  prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1));
-  nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
+  // Перетаскивание мышкой на десктопе
+  let startX = 0, startScroll = 0, moved = false;
 
-  let isDown = false, startX = 0, startScroll = 0;
   slider.addEventListener('mousedown', (e) => {
     if (e.target.closest('a, button')) return;
     isDown = true;
+    moved = false;
     slider.classList.add('is-dragging');
     startX = e.pageX;
     startScroll = slider.scrollLeft;
@@ -924,14 +1029,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isDown) return;
     isDown = false;
     slider.classList.remove('is-dragging');
-    goToSlide(activeIndex);
+    if (moved) {
+      const closest = findClosestDomIndex();
+      scrollToDomIndex(closest, true);
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(normalizeLoopPosition, 350);
+    }
   });
 
   slider.addEventListener('mousemove', (e) => {
     if (!isDown) return;
     e.preventDefault();
-    slider.scrollLeft = startScroll - (e.pageX - startX);
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    slider.scrollLeft = startScroll - dx;
   });
 
-  setActive(0);
+  // Ресайз окна — держим текущий слайд по центру
+  window.addEventListener('resize', () => {
+    jumpInstantToDomIndex(activeDomIndex);
+  });
+
+  // Инициализация: сразу ставим на первый реальный слайд и красим фон
+  jumpInstantToDomIndex(cloneCount);
+  updateGlowForSlide(0);
 });
