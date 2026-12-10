@@ -1227,6 +1227,14 @@ textarea.textarea-comment {
     transition: none;
 }
 
+#portfolio-page .portfolio-item {
+    cursor: pointer;
+}
+
+#portfolio-page .portfolio-item:hover .portfolio-glass {
+    transform: translateY(0px);
+}
+
 @media (max-width: 768px) {
     #portfolio-page .portfolio-item {
         width: 100%;
@@ -2264,7 +2272,7 @@ a.dropdown-item:hover {
    ========================================================== */
 
 .bottom-page {
-    background: radial-gradient(circle at 50% 65vh, #ff096fc2 -9%, #101010 34%);
+    background: radial-gradient(circle at 50% 50vh, #ff096fc2 -9%, #101010 34%);
     color: #cdcdcd;
     margin-top: 3rem;
     position: relative;
