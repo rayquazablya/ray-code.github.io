@@ -677,3 +677,261 @@ document.addEventListener('DOMContentLoaded', () => {
     loadLatestReviews();
   }
 });
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const block = document.getElementById('portfolio');
+  const slider = document.getElementById('portfolio-slider');
+  if (!block || !slider) return;
+
+  const slides = Array.from(slider.querySelectorAll('.portfolio-item'));
+  const prevBtn = block.querySelector('.portfolio-prev');
+  const nextBtn = block.querySelector('.portfolio-next');
+  const dotsContainer = document.getElementById('portfolio-dots');
+
+  let activeIndex = 0;
+  const colorCache = new Map();
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+        case g: h = ((b - r) / d + 2) / 6; break;
+        case b: h = ((r - g) / d + 4) / 6; break;
+      }
+    }
+    return [h * 360, s, l];
+  }
+
+  function hslCss(h, s, l, alpha = 0.85) {
+    return `hsla(${Math.round(h)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%, ${alpha})`;
+  }
+
+  function hueDistance(h1, h2) {
+    const diff = Math.abs(h1 - h2);
+    return Math.min(diff, 360 - diff);
+  }
+
+  function parseFallback(attr) {
+    if (attr && attr.includes(',')) {
+      const parts = attr.split(',').map((s) => s.trim());
+      return [parts[0], parts[1]];
+    }
+    return ['#ffe609cc', '#ff096fcc'];
+  }
+
+  function extractTwoGlowColors(imgSrc, fallbackAttr) {
+    if (!imgSrc) return Promise.resolve(parseFallback(fallbackAttr));
+    if (colorCache.has(imgSrc)) {
+      return Promise.resolve(colorCache.get(imgSrc));
+    }
+
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+
+      img.onload = () => {
+        try {
+          const size = 64;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, size, size);
+
+          const { data } = ctx.getImageData(0, 0, size, size);
+          const bins = Array.from({ length: 24 }, () => ({
+            score: 0, hSum: 0, sSum: 0, lSum: 0, count: 0
+          }));
+
+          let total = 0;
+          let lightCount = 0;
+          let silverCount = 0;
+
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] < 128) continue;
+            total++;
+
+            const [h, s, l] = rgbToHsl(data[i], data[i + 1], data[i + 2]);
+
+            if (l < 0.13) continue;
+
+            if (l > 0.86 && s < 0.25) {
+              lightCount++;
+              continue;
+            }
+
+            if (s < 0.20 && l >= 0.22 && l <= 0.82) {
+              silverCount++;
+              continue;
+            }
+
+            const binIndex = Math.floor((h % 360) / 15);
+            const weight = (0.35 + s * 1.4) * (1 - Math.abs(l - 0.55) * 0.45);
+            const bin = bins[binIndex];
+            bin.score += weight;
+            bin.hSum += h * weight;
+            bin.sSum += s * weight;
+            bin.lSum += l * weight;
+            bin.count++;
+          }
+
+          const ranked = bins
+            .filter((b) => b.score > 0)
+            .map((b) => ({
+              score: b.score,
+              h: b.hSum / b.score,
+              s: b.sSum / b.score,
+              l: b.lSum / b.score
+            }))
+            .sort((a, b) => b.score - a.score);
+
+          let glow1 = 'hsla(35, 90%, 55%, 0.85)';
+          let glow2 = 'hsla(275, 80%, 58%, 0.85)';
+
+          if (ranked.length > 0) {
+            const c1 = ranked[0];
+            const s1 = Math.max(c1.s, 0.65);
+            const l1 = Math.min(Math.max(c1.l, 0.48), 0.62);
+            glow1 = hslCss(c1.h, s1, l1, 0.85);
+
+            const second = ranked.find(
+              (c) => hueDistance(c.h, c1.h) >= 28 && c.score >= c1.score * 0.12
+            );
+
+            if (second) {
+              const s2 = Math.max(second.s, 0.58);
+              const l2 = Math.min(Math.max(second.l, 0.46), 0.62);
+              glow2 = hslCss(second.h, s2, l2, 0.85);
+            } else if (lightCount / Math.max(total, 1) > 0.18) {
+              glow2 = 'rgba(240, 243, 248, 0.72)';
+            } else if (silverCount / Math.max(total, 1) > 0.15) {
+              glow2 = 'rgba(176, 184, 196, 0.75)';
+            } else {
+              glow2 = hslCss((c1.h + 40) % 360, s1 * 0.9, l1, 0.8);
+            }
+          } else if (lightCount > silverCount) {
+            glow1 = 'rgba(235, 238, 245, 0.72)';
+            glow2 = 'rgba(165, 175, 190, 0.72)';
+          }
+
+          const result = [glow1, glow2];
+          colorCache.set(imgSrc, result);
+          resolve(result);
+        } catch {
+          resolve(parseFallback(fallbackAttr));
+        }
+      };
+
+      img.onerror = () => resolve(parseFallback(fallbackAttr));
+      img.src = imgSrc;
+    });
+  }
+
+  async function updateGlowForSlide(index) {
+    const slide = slides[index];
+    if (!slide) return;
+    const imgSrc = slide.dataset.img;
+    const [c1, c2] = await extractTwoGlowColors(imgSrc, slide.dataset.glowFallback);
+
+    if (activeIndex === index) {
+      block.style.setProperty('--glow-1', c1);
+      block.style.setProperty('--glow-2', c2);
+    }
+  }
+
+  const dots = slides.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'portfolio-dot' + (idx === 0 ? ' is-active' : '');
+    dot.setAttribute('aria-label', `Слайд ${idx + 1}`);
+    dot.addEventListener('click', () => goToSlide(idx));
+    dotsContainer?.appendChild(dot);
+    return dot;
+  });
+
+  function setActive(index) {
+    if (index < 0 || index >= slides.length) return;
+    activeIndex = index;
+
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
+
+    if (prevBtn) prevBtn.disabled = index === 0;
+    if (nextBtn) nextBtn.disabled = index === slides.length - 1;
+
+    updateGlowForSlide(index);
+  }
+
+  function goToSlide(index) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    const target = slides[clamped];
+    const scrollLeft = target.offsetLeft - (slider.clientWidth - target.offsetWidth) / 2;
+    slider.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+    setActive(clamped);
+  }
+
+  let scrollTimer;
+  slider.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const center = slider.scrollLeft + slider.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      slides.forEach((slide, i) => {
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(center - slideCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = i;
+        }
+      });
+
+      if (closestIdx !== activeIndex) setActive(closestIdx);
+    }, 60);
+  }, { passive: true });
+
+  slides.forEach((slide, idx) => {
+    slide.addEventListener('click', (e) => {
+      if (idx !== activeIndex) {
+        e.preventDefault();
+        goToSlide(idx);
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1));
+  nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
+
+  let isDown = false, startX = 0, startScroll = 0;
+  slider.addEventListener('mousedown', (e) => {
+    if (e.target.closest('a, button')) return;
+    isDown = true;
+    slider.classList.add('is-dragging');
+    startX = e.pageX;
+    startScroll = slider.scrollLeft;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDown) return;
+    isDown = false;
+    slider.classList.remove('is-dragging');
+    goToSlide(activeIndex);
+  });
+
+  slider.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    slider.scrollLeft = startScroll - (e.pageX - startX);
+  });
+
+  setActive(0);
+});
