@@ -689,40 +689,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (realCount === 0) return;
 
   const dotsContainer = document.getElementById('portfolio-dots');
-  const cloneCount = Math.min(2, realCount);
 
-  // Проставляем реальные индексы оригиналам
+  // Дублируем набор слайдов один раз (итого 2 * N), чтобы край перехлёста всегда был далеко за экраном
   originalSlides.forEach((slide, idx) => {
     slide.dataset.realIndex = String(idx);
+    const clone = slide.cloneNode(true);
+    clone.classList.remove('is-active');
+    clone.dataset.realIndex = String(idx);
+    slider.appendChild(clone);
   });
 
-  // Создаём клоны по краям для бесшовного круга
-  const createClone = (sourceSlide, realIndex) => {
-    const clone = sourceSlide.cloneNode(true);
-    clone.classList.remove('is-active');
-    clone.dataset.clone = 'true';
-    clone.dataset.realIndex = String(realIndex);
-    return clone;
-  };
-
-  const prependFragment = document.createDocumentFragment();
-  for (let i = realCount - cloneCount; i < realCount; i++) {
-    prependFragment.appendChild(createClone(originalSlides[i], i));
-  }
-  slider.insertBefore(prependFragment, slider.firstChild);
-
-  const appendFragment = document.createDocumentFragment();
-  for (let i = 0; i < cloneCount; i++) {
-    appendFragment.appendChild(createClone(originalSlides[i], i));
-  }
-  slider.appendChild(appendFragment);
-
-  const allSlides = Array.from(slider.querySelectorAll('.portfolio-item'));
-  let activeDomIndex = cloneCount; // старт на первом реальном слайде
-  let activeRealIndex = 0;
+  const items = Array.from(slider.querySelectorAll('.portfolio-item'));
+  const totalCount = items.length;
   const colorCache = new Map();
 
-  // Предпросмотр (делегирование, чтобы работал и на клонах)
+  let currentPos = 0;      // текущая позиция (целое число = центрированный слайд)
+  let dragOffset = 0;      // смещение в долях слайда во время перетаскивания
+  let activeRealIndex = 0;
+
+  // Запрещаем стандартное перетаскивание картинок/ссылок браузером
+  slider.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // Предпросмотр (работает и на дублях)
   slider.addEventListener('click', (e) => {
     const btn = e.target.closest('.portfolio-preview-button');
     if (!btn) return;
@@ -899,158 +887,179 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Точки пагинации только для реальных слайдов
+  // Точки пагинации
   const dots = originalSlides.map((_, idx) => {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'portfolio-dot' + (idx === 0 ? ' is-active' : '');
     dot.setAttribute('aria-label', `Слайд ${idx + 1}`);
-    dot.addEventListener('click', () => scrollToDomIndex(cloneCount + idx, true));
+    dot.addEventListener('click', () => goToRealIndex(idx));
     dotsContainer?.appendChild(dot);
     return dot;
   });
 
-  function getTargetScrollLeft(domIndex) {
-    const target = allSlides[domIndex];
-    return target.offsetLeft - (slider.clientWidth - target.offsetWidth) / 2;
+  function mod(n, m) {
+    return ((n % m) + m) % m;
   }
 
-  function setActiveByDomIndex(domIndex) {
-    const slide = allSlides[domIndex];
-    if (!slide) return;
-
-    const realIndex = Number(slide.dataset.realIndex);
-    const domChanged = domIndex !== activeDomIndex;
-    const realChanged = realIndex !== activeRealIndex;
-
-    activeDomIndex = domIndex;
-    activeRealIndex = realIndex;
-
-    if (domChanged) {
-      allSlides.forEach((s, i) => s.classList.toggle('is-active', i === domIndex));
-    }
-    if (realChanged) {
-      dots.forEach((d, i) => d.classList.toggle('is-active', i === realIndex));
-      updateGlowForSlide(realIndex);
-    }
+  function getStepWidth() {
+    return items[0].offsetWidth || 600;
   }
 
-  function jumpInstantToDomIndex(domIndex) {
-    slider.style.scrollSnapType = 'none';
-    slider.style.scrollBehavior = 'auto';
-    slider.scrollLeft = getTargetScrollLeft(domIndex);
-    setActiveByDomIndex(domIndex);
-    void slider.offsetWidth;
-    slider.style.scrollSnapType = '';
-    slider.style.scrollBehavior = '';
-  }
+  function render() {
+    const pos = currentPos + dragOffset;
+    const step = getStepWidth();
+    const half = totalCount / 2;
 
-  function scrollToDomIndex(domIndex, smooth = true) {
-    if (!smooth) {
-      jumpInstantToDomIndex(domIndex);
-      return;
-    }
-    slider.scrollTo({
-      left: getTargetScrollLeft(domIndex),
-      behavior: 'smooth'
+    let closestItem = null;
+    let minAbsRel = Infinity;
+
+    items.forEach((item, i) => {
+      // Относительная позиция слайда вокруг центра в диапазоне [-half, +half]
+      let rel = mod(i - pos, totalCount);
+      if (rel > half) rel -= totalCount;
+
+      const absRel = Math.abs(rel);
+      if (absRel < minAbsRel) {
+        minAbsRel = absRel;
+        closestItem = item;
+      }
+
+      // Прячем дальний край перехлёста, чтобы не пролетал через экран
+      if (absRel > half - 0.6) {
+        item.style.opacity = '0';
+        item.style.pointerEvents = 'none';
+      } else {
+        item.style.opacity = '';
+        item.style.pointerEvents = '';
+      }
+
+      const scale = Math.max(0.88, 1 - Math.min(absRel, 1) * 0.12);
+      const xPx = rel * step;
+
+      item.style.transform = `translate3d(calc(-50% + ${xPx}px), -50%, 0) scale(${scale})`;
+      item.classList.toggle('is-active', absRel < 0.5);
     });
-    setActiveByDomIndex(domIndex);
-  }
 
-  function findClosestDomIndex() {
-    const center = slider.scrollLeft + slider.clientWidth / 2;
-    let closestIdx = activeDomIndex;
-    let minDist = Infinity;
-
-    for (let i = 0; i < allSlides.length; i++) {
-      const s = allSlides[i];
-      const slideCenter = s.offsetLeft + s.offsetWidth / 2;
-      const dist = Math.abs(center - slideCenter);
-      if (dist < minDist) {
-        minDist = dist;
-        closestIdx = i;
+    if (closestItem) {
+      const newReal = Number(closestItem.dataset.realIndex);
+      if (newReal !== activeRealIndex) {
+        activeRealIndex = newReal;
+        dots.forEach((d, idx) => d.classList.toggle('is-active', idx === newReal));
+        updateGlowForSlide(newReal);
       }
     }
-    return closestIdx;
   }
 
-  function normalizeLoopPosition() {
-    if (activeDomIndex < cloneCount || activeDomIndex >= cloneCount + realCount) {
-      const targetRealDomIndex = cloneCount + activeRealIndex;
-      jumpInstantToDomIndex(targetRealDomIndex);
-    }
+  function goToRealIndex(targetReal) {
+    const currentReal = mod(currentPos, realCount);
+    let diff = targetReal - currentReal;
+    if (diff > realCount / 2) diff -= realCount;
+    if (diff < -realCount / 2) diff += realCount;
+
+    currentPos = mod(currentPos + diff, totalCount);
+    dragOffset = 0;
+    render();
   }
 
-  // Мгновенное обновление при прокрутке (без задержки)
-  let rafId = null;
-  let settleTimer = null;
-  let isDown = false;
+  // Клик по боковому слайду — центрируем его по кратчайшему пути
+  let suppressClick = false;
 
-  slider.addEventListener('scroll', () => {
-    if (!rafId) {
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        const closest = findClosestDomIndex();
-        if (closest !== activeDomIndex) {
-          setActiveByDomIndex(closest);
-        }
-      });
-    }
-
-    clearTimeout(settleTimer);
-    if (!isDown) {
-      settleTimer = setTimeout(normalizeLoopPosition, 90);
-    }
-  }, { passive: true });
-
-  // Клик по боковому слайду плавно центрирует его
-  allSlides.forEach((slide, domIdx) => {
-    slide.addEventListener('click', (e) => {
-      if (domIdx !== activeDomIndex) {
+  items.forEach((item, i) => {
+    item.addEventListener('click', (e) => {
+      if (suppressClick) {
         e.preventDefault();
-        scrollToDomIndex(domIdx, true);
+        return;
+      }
+      const half = totalCount / 2;
+      let rel = mod(i - currentPos, totalCount);
+      if (rel > half) rel -= totalCount;
+
+      if (Math.abs(rel) >= 0.5) {
+        e.preventDefault();
+        currentPos = mod(currentPos + Math.round(rel), totalCount);
+        render();
       }
     });
   });
 
-  // Перетаскивание мышкой на десктопе
-  let startX = 0, startScroll = 0, moved = false;
+  // Перетаскивание мышкой и свайп на телефоне (Pointer Events)
+  let isDragging = false;
+  let startX = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let velocity = 0;
 
-  slider.addEventListener('mousedown', (e) => {
-    if (e.target.closest('a, button')) return;
-    isDown = true;
-    moved = false;
+  slider.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDragging = true;
+    suppressClick = false;
+    startX = e.clientX;
+    lastX = e.clientX;
+    lastTime = performance.now();
+    velocity = 0;
+    dragOffset = 0;
     slider.classList.add('is-dragging');
-    startX = e.pageX;
-    startScroll = slider.scrollLeft;
   });
 
-  window.addEventListener('mouseup', () => {
-    if (!isDown) return;
-    isDown = false;
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) suppressClick = true;
+
+    const now = performance.now();
+    const dt = Math.max(now - lastTime, 1);
+    velocity = (e.clientX - lastX) / dt; // px/ms
+    lastX = e.clientX;
+    lastTime = now;
+
+    dragOffset = -dx / getStepWidth();
+    render();
+  });
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
     slider.classList.remove('is-dragging');
-    if (moved) {
-      const closest = findClosestDomIndex();
-      scrollToDomIndex(closest, true);
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(normalizeLoopPosition, 350);
+
+    const step = getStepWidth();
+    const dx = lastX - startX;
+
+    // Лёгкое перелистывание: достаточно сдвига > 45px или быстрого взмаха
+    let deltaSlides = 0;
+    if (Math.abs(dx) > 45 || Math.abs(velocity) > 0.35) {
+      deltaSlides = dx < 0 ? Math.max(1, Math.round(-dx / step)) : -Math.max(1, Math.round(dx / step));
     }
-  });
 
-  slider.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
+    currentPos = mod(currentPos + deltaSlides, totalCount);
+    dragOffset = 0;
+    render();
+
+    setTimeout(() => { suppressClick = false; }, 50);
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  // Горизонтальная прокрутка колесом / тачпадом
+  let wheelLock = false;
+  slider.addEventListener('wheel', (e) => {
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (Math.abs(delta) < 10) return;
+
     e.preventDefault();
-    const dx = e.pageX - startX;
-    if (Math.abs(dx) > 4) moved = true;
-    slider.scrollLeft = startScroll - dx;
-  });
+    if (wheelLock) return;
+    wheelLock = true;
 
-  // Ресайз окна — держим текущий слайд по центру
-  window.addEventListener('resize', () => {
-    jumpInstantToDomIndex(activeDomIndex);
-  });
+    currentPos = mod(currentPos + (delta > 0 ? 1 : -1), totalCount);
+    render();
 
-  // Инициализация: сразу ставим на первый реальный слайд и красим фон
-  jumpInstantToDomIndex(cloneCount);
+    setTimeout(() => { wheelLock = false; }, 220);
+  }, { passive: false });
+
+  window.addEventListener('resize', render);
+
+  // Старт
+  render();
   updateGlowForSlide(0);
 });
