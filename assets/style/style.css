@@ -1942,7 +1942,7 @@ a.dropdown-item:hover {
         height: max(260px, 62vw);
     }
     .portfolio-item {
-        width: 85vw;
+        width: 100%;
         height: 56vw;
         min-height: 230px;
     }
