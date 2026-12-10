@@ -1135,6 +1135,8 @@ textarea.textarea-comment {
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 5px;
+    border-radius: 10px;
 }
 
 .portfolio-dot {
