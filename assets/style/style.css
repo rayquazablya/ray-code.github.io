@@ -2362,11 +2362,6 @@ a.dropdown-item:hover {
     height: 1px;
 }
 
-@media (max-width: 400px) {
-  .bottom-copy::before {
-      background: linear-gradient(45deg, transparent 0%, #ff589ac2 50%, transparent 0%) !important;
-  }
-}
 
 .bottom-item {
     position: relative;
