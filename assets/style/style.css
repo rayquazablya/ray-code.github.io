@@ -1680,7 +1680,7 @@ li.nav-item {
         position: absolute;
         inset: 0;
         z-index: 0;
-        background: rgba(37, 37, 37, 0.5);
+        background: rgba(30, 30, 30, 0.75);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         pointer-events: none;
@@ -1690,12 +1690,12 @@ li.nav-item {
         z-index: 1;
     }
     ul.dropdown-menu.dropdown-menu-dark.dropdown-menu-custom.glass {
-        background: rgba(37, 37, 37, 0.5) !important;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: rgba(30, 30, 30, 0.75) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
     }
     ul.dropdown-menu.dropdown-menu-dark.dropdown-menu-custom.glass::before {
-        background: rgba(37, 37, 37, 0.75);
+        background: linear-gradient(135deg, rgb(30 30 30 / 75%) 50%, transparent 51%);
     }
 }
 
