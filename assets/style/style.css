@@ -1957,9 +1957,6 @@ a.dropdown-item:hover {
 }
 
 @media (max-width: 991px) {
-    .bottom-page {
-        background: radial-gradient(circle at 50% 77vh, var(--color-glow-red) -9%, var(--glass-bg) 34%) !important;
-    }
     .review-add .add-text {
         white-space: normal;
     }
@@ -2336,7 +2333,7 @@ a.dropdown-item:hover {
    ========================================================== */
 
 .bottom-page {
-    background: radial-gradient(circle at 50% 50vh, var(--color-glow-red) -9%, var(--glass-bg) 34%);
+    background: linear-gradient(0deg, var(--color-bg), var(--glass-bg));
     color: var(--color-text-footer);
     margin-top: 3rem;
     position: relative;
@@ -2418,7 +2415,6 @@ a.dropdown-item:hover {
 }
 
 .bottom-copy::before {
-    content: "";
     position: absolute;
     z-index: 0;
     background: linear-gradient(45deg, transparent 15%, var(--color-glow-pink-line) 50%, transparent 85%);
