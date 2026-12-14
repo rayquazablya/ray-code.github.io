@@ -56,8 +56,8 @@
     --glass-border: rgba(95, 95, 95, 0.5);
 
     /* Скругления */
-    --radius-sm: 5px;
-    --radius-md: 10px;
+    --radius-sm: 10px;
+    --radius-md: 20px;
     --radius-pill: 999px;
 
     /* Анимации */
