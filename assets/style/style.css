@@ -1225,6 +1225,29 @@ textarea.textarea-comment {
     transition: none;
 }
 
+#portfolio-page .portfolio-item::before {
+    content: "01";
+    font-family: 'Zen Dots';
+    font-size: 26px;
+    color: rgb(255 255 255 / 0%) !important;
+    -webkit-text-stroke: 0.5px rgb(255 255 255);
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: rgb(30 30 30 / 50%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgb(95 95 95 / 50%);
+    box-shadow: 0 0 10px 0 #000000cc;
+    transition: 0.3s ease;
+}
+
+#portfolio-page .portfolio-item:hover::before {
+    transform: rotate(5deg);
+}
+
 .portfolio-description span {
     color: #dddddd;
     text-decoration: underline;
