@@ -1222,7 +1222,11 @@ textarea.textarea-comment {
     filter: none;
     cursor: default;
     will-change: auto;
-    transition: none;
+    transition: 0.3s ease;
+}
+
+#portfolio-page .portfolio-item:hover {
+    border: 1px solid #777777;
 }
 
 #portfolio-page .portfolio-item::before {
@@ -1245,7 +1249,8 @@ textarea.textarea-comment {
 }
 
 #portfolio-page .portfolio-item:hover::before {
-    transform: rotate(5deg);
+    transform: translateY(-5px);
+    rotate: 7deg;
 }
 
 .portfolio-description span {
