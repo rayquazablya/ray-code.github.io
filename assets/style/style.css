@@ -932,9 +932,6 @@ textarea.textarea-comment {
     z-index: 1;
 }
 
-.portfolio-item:not(.is-active) .portfolio-item__interface {
-    pointer-events: none;
-}
 
 .portfolio-item__interface {
     position: absolute;
@@ -1226,10 +1223,6 @@ textarea.textarea-comment {
     cursor: default;
     will-change: auto;
     transition: none;
-}
-
-#portfolio-page .portfolio-item {
-    cursor: pointer;
 }
 
 .portfolio-description span {
