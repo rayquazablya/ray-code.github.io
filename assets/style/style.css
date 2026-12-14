@@ -29,11 +29,11 @@
     --color-text-muted: #aaaaaa;
 
     /* Акцентные цвета и свечение */
-    --color-yellow: #ffca1b;
+    --color-yellow: #d6ff1b;
     --color-pink: #ff0064;
     --color-pink-hover: #f90061;
     --color-red: #ff0044;
-    --color-glow-yellow: #ffe609cc;
+    --color-glow-yellow: #d6ff1bcc;
     --color-glow-red: #ff096fcc;
     --color-glow-pink-line: #ff589ac2;
 
