@@ -1232,6 +1232,15 @@ textarea.textarea-comment {
     cursor: pointer;
 }
 
+.portfolio-description span {
+    color: #dddddd;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.portfolio-description {
+    width: 100%;
+}
+
 #portfolio-page .portfolio-item:hover .portfolio-glass {
     transform: translateY(0px);
 }
