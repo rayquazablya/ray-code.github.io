@@ -1281,8 +1281,6 @@ textarea.textarea-comment {
 }
 
 
-
-/* Модальное окно кейса портфолио */
 #ModalPortfolioCase .modal-dialog {
     max-width: 820px;
 }
@@ -1407,6 +1405,12 @@ textarea.textarea-comment {
     }
     .case-modal__main-img {
         max-height: 280px;
+    }
+}
+
+@media (min-width: 576px) {
+    #ModalPortfolioCase .modal-dialog {
+      max-width: 70% !important;
     }
 }
 
