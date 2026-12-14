@@ -869,7 +869,6 @@ textarea.textarea-comment {
 
 @media (min-width: 769px) {
     .portfolio-slider-wrapper::after {
-        content: "";
         display: block;
         width: 100%;
         height: 100%;
