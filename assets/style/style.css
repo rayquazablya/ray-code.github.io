@@ -1287,30 +1287,29 @@ textarea.textarea-comment {
 
 #ModalPortfolioCase .modal-content {
     background: rgba(12, 12, 12, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid #363636;
 }
 
 .case-modal__gallery {
     position: relative;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 }
 
 .case-modal__stage {
     position: relative;
-    border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #2a2a2a;
-    background: #0a0a0a;
 }
 
 .case-modal__main-img {
     width: 100%;
-    max-height: 460px;
+    max-height: 450px;
     object-fit: cover;
     object-position: top center;
     display: block;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
 }
 
 .case-modal__nav {
@@ -1329,7 +1328,7 @@ textarea.textarea-comment {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: 0.3s ease;
 }
 
 .case-modal__nav:hover {
@@ -1359,7 +1358,7 @@ textarea.textarea-comment {
     cursor: pointer;
     padding: 0;
     background: none;
-    transition: 0.25s ease;
+    transition: 0.3s ease;
 }
 
 .case-modal__thumb.is-active,
@@ -1378,22 +1377,21 @@ textarea.textarea-comment {
 .case-modal__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
 .case-modal__tag {
-    font-size: 13px;
+    font-size: 16px;
     color: #e5e5e5;
-    padding: 4px 10px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: 5px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid #363636;
 }
 
 .case-modal__desc {
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 18px;
     color: #dcdcdc;
     white-space: pre-line;
     margin: 0;
