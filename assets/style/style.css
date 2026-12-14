@@ -1552,9 +1552,10 @@ textarea.textarea-comment {
 }
 
 .modal-content {
-    background: var(--color-bg);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-color);
+    background: rgb(12 12 12 / 92%) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--border-color) !important;
 }
 
 .modal-title {
