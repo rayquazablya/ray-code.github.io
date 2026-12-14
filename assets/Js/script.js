@@ -1063,3 +1063,109 @@ document.addEventListener('DOMContentLoaded', () => {
   render();
   updateGlowForSlide(0);
 });
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const portfolioPage = document.getElementById('portfolio-page');
+  const modalEl = document.getElementById('ModalPortfolioCase');
+  if (!portfolioPage || !modalEl) return;
+
+  const titleEl = document.getElementById('ModalPortfolioCaseLabel');
+  const mainImgEl = document.getElementById('case-modal-main-img');
+  const thumbsEl = document.getElementById('case-modal-thumbs');
+  const prevBtn = document.getElementById('case-modal-prev');
+  const nextBtn = document.getElementById('case-modal-next');
+  const tagsEl = document.getElementById('case-modal-tags');
+  const descEl = document.getElementById('case-modal-desc');
+  const linkEl = document.getElementById('case-modal-link');
+
+  let galleryImages = [];
+  let galleryIndex = 0;
+
+  function renderGalleryImage(idx) {
+    if (!galleryImages.length) return;
+    galleryIndex = (idx + galleryImages.length) % galleryImages.length;
+    mainImgEl.src = galleryImages[galleryIndex];
+
+    const thumbButtons = thumbsEl.querySelectorAll('.case-modal__thumb');
+    thumbButtons.forEach((btn, i) => btn.classList.toggle('is-active', i === galleryIndex));
+  }
+
+  prevBtn?.addEventListener('click', () => renderGalleryImage(galleryIndex - 1));
+  nextBtn?.addEventListener('click', () => renderGalleryImage(galleryIndex + 1));
+
+  portfolioPage.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.portfolio-description');
+    if (!trigger) return;
+
+    const item = trigger.closest('.portfolio-item');
+    if (!item) return;
+
+    const title = item.dataset.title || item.querySelector('.portfolio-title')?.textContent.trim() || 'Кейс';
+    const description = item.dataset.description || '';
+    const tags = (item.dataset.tags || '')
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+    // Если data-images не указан, берём картинку из background-image
+    let images = (item.dataset.images || '')
+      .split(',')
+      .map((src) => src.trim())
+      .filter(Boolean);
+
+    if (images.length === 0) {
+      const bg = getComputedStyle(item).backgroundImage;
+      const match = bg.match(/url\(["']?([^"')]+)["']?\)/);
+      if (match) images = [match[1]];
+    }
+
+    titleEl.textContent = title;
+    mainImgEl.alt = title;
+    descEl.textContent = description;
+
+    // Теги
+    tagsEl.innerHTML = '';
+    tagsEl.style.display = tags.length ? 'flex' : 'none';
+    tags.forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'case-modal__tag';
+      span.textContent = tag;
+      tagsEl.appendChild(span);
+    });
+
+    // Ссылка на сайт (если есть кнопка внутри карточки)
+    const siteLink = item.querySelector('.portfolio-item__interface a.button[href]');
+    if (siteLink && siteLink.getAttribute('href') !== 'javascript:void(0)') {
+      linkEl.href = siteLink.href;
+      linkEl.style.display = '';
+    } else {
+      linkEl.style.display = 'none';
+    }
+
+    // Галерея
+    galleryImages = images;
+    thumbsEl.innerHTML = '';
+    const hasMultiple = images.length > 1;
+    prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+    nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+    thumbsEl.style.display = hasMultiple ? 'flex' : 'none';
+
+    if (hasMultiple) {
+      images.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'case-modal__thumb' + (i === 0 ? ' is-active' : '');
+        btn.innerHTML = `<img src="${src}" alt="${title} — фото ${i + 1}">`;
+        btn.addEventListener('click', () => renderGalleryImage(i));
+        thumbsEl.appendChild(btn);
+      });
+    }
+
+    renderGalleryImage(0);
+
+    if (window.bootstrap) {
+      window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+  });
+});
