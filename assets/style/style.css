@@ -1669,6 +1669,37 @@ li.nav-item {
 }
 
 @media (min-width: 992px) {
+    nav.navbar.glass {
+        position: relative;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    nav.navbar.glass::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: rgba(37, 37, 37, 0.5);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        pointer-events: none;
+    }
+    nav.navbar.glass .navbar-inner {
+        position: relative;
+        z-index: 1;
+    }
+    ul.dropdown-menu.dropdown-menu-dark.dropdown-menu-custom.glass {
+        background: rgba(37, 37, 37, 0.5) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    ul.dropdown-menu.dropdown-menu-dark.dropdown-menu-custom.glass::before {
+        background: rgba(37, 37, 37, 0.75);
+    }
+}
+
+@media (min-width: 992px) {
     .navbar-expand-lg .navbar-nav .nav-item:last-of-type .nav-link {
         padding-right: 0px;
     }
