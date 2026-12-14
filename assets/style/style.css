@@ -1303,7 +1303,6 @@ textarea.textarea-comment {
 }
 
 .case-modal__main-img {
-    width: 100%;
     max-height: 450px;
     max-width: 100%;
     object-fit: cover;
@@ -1311,6 +1310,7 @@ textarea.textarea-comment {
     display: block;
     border-radius: 10px;
     border: 1px solid #2a2a2a;
+    justify-self: center;
 }
 
 .case-modal__nav {
