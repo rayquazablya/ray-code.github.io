@@ -1712,7 +1712,7 @@ li.nav-item {
         position: absolute;
         inset: 0;
         z-index: 0;
-        background: rgba(30, 30, 30, 0.75);
+        background: linear-gradient(180deg, black, rgba(30, 30, 30, 0.75));
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         pointer-events: none;
