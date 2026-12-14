@@ -1250,7 +1250,11 @@ textarea.textarea-comment {
 #portfolio-page .portfolio-item:hover::before {
     transform: translateY(-5px);
     rotate: 7deg;
-    border-color: #777777;
+    border-color: #cdcdcd;
+    background-color: white;
+    -webkit-text-stroke: 0.5px rgb(255 255 255 / 0%);
+    color: black !important;
+    box-shadow: 0 0 10px 0 #ffffff70;
 }
 
 .portfolio-description span {
