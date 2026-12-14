@@ -1656,7 +1656,7 @@ li.nav-item {
 }
 
 .glass {
-    background: rgb(0 0 0 / 50%);
+    background: rgb(30 30 30 / 75%);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -1690,7 +1690,6 @@ li.nav-item {
         justify-content: end;
     }
     nav.navbar {
-        background: #101010;
         box-shadow: none;
         border-bottom: 1px solid rgb(54 54 54) !important;
     }
