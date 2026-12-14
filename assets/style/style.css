@@ -2154,6 +2154,10 @@ a.dropdown-item:hover {
         max-height: 200px;
         opacity: 1;
     }
+    .dropdown-menu-custom.glass {
+        backdrop-filter: none;
+        background: none !important;
+    }
     .dropdown-item {
         transform: translateY(-10px);
         opacity: 0;
