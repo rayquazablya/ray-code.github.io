@@ -1271,3 +1271,209 @@ document.addEventListener('DOMContentLoaded', () => {
 
   requestAnimationFrame(drawParticles);
 })();
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const slider = document.querySelector('.main-blocks');
+  if (!slider) return;
+
+  const originalSlides = Array.from(slider.querySelectorAll('.block-window'));
+  const realCount = originalSlides.length;
+  if (realCount === 0) return;
+
+  // Создаём блок с точками под .main-blocks
+  const nav = document.createElement('div');
+  nav.className = 'main-blocks-nav';
+  const dotsContainer = document.createElement('div');
+  dotsContainer.className = 'portfolio-dots glass';
+  nav.appendChild(dotsContainer);
+  slider.insertAdjacentElement('afterend', nav);
+
+  // Дублируем слайды для бесконечной прокрутки на мобильных
+  originalSlides.forEach((slide, idx) => {
+    slide.dataset.realIndex = String(idx);
+    const clone = slide.cloneNode(true);
+    clone.dataset.clone = 'true';
+    clone.dataset.realIndex = String(idx);
+    slider.appendChild(clone);
+  });
+
+  const items = Array.from(slider.querySelectorAll('.block-window'));
+  const totalCount = items.length;
+
+  let currentPos = 0;
+  let dragOffset = 0;
+  let activeRealIndex = 0;
+  let suppressClick = false;
+  let isDragging = false;
+  let startX = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let velocity = 0;
+
+  const isMobileMode = () => window.innerWidth <= 991;
+
+  const dots = originalSlides.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'portfolio-dot' + (idx === 0 ? ' is-active' : '');
+    dot.setAttribute('aria-label', `Окно ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      if (!isMobileMode()) return;
+      goToRealIndex(idx);
+    });
+    dotsContainer.appendChild(dot);
+    return dot;
+  });
+
+  function mod(n, m) {
+    return ((n % m) + m) % m;
+  }
+
+  function getStepWidth() {
+    return (items[0].offsetWidth || 260) + 12;
+  }
+
+  function resetDesktopStyles() {
+    items.forEach((item) => {
+      item.style.transform = '';
+      item.style.opacity = '';
+      item.style.pointerEvents = '';
+      item.classList.remove('is-active');
+    });
+  }
+
+  function render() {
+    if (!isMobileMode()) {
+      resetDesktopStyles();
+      return;
+    }
+
+    const pos = currentPos + dragOffset;
+    const step = getStepWidth();
+    const half = totalCount / 2;
+
+    let closestItem = null;
+    let minAbsRel = Infinity;
+
+    items.forEach((item, i) => {
+      let rel = mod(i - pos, totalCount);
+      if (rel > half) rel -= totalCount;
+
+      const absRel = Math.abs(rel);
+      if (absRel < minAbsRel) {
+        minAbsRel = absRel;
+        closestItem = item;
+      }
+
+      if (absRel > half - 0.6) {
+        item.style.opacity = '0';
+        item.style.pointerEvents = 'none';
+      } else {
+        item.style.opacity = '';
+        item.style.pointerEvents = '';
+      }
+
+      const scale = Math.max(0.86, 1 - Math.min(absRel, 1) * 0.14);
+      const xPx = rel * step;
+
+      item.style.transform = `translate3d(calc(-50% + ${xPx}px), -50%, 0) scale(${scale})`;
+      item.classList.toggle('is-active', absRel < 0.5);
+    });
+
+    if (closestItem) {
+      const newReal = Number(closestItem.dataset.realIndex);
+      if (newReal !== activeRealIndex) {
+        activeRealIndex = newReal;
+        dots.forEach((d, idx) => d.classList.toggle('is-active', idx === newReal));
+      }
+    }
+  }
+
+  function goToRealIndex(targetReal) {
+    const currentReal = mod(currentPos, realCount);
+    let diff = targetReal - currentReal;
+    if (diff > realCount / 2) diff -= realCount;
+    if (diff < -realCount / 2) diff += realCount;
+
+    currentPos = mod(currentPos + diff, totalCount);
+    dragOffset = 0;
+    render();
+  }
+
+  slider.addEventListener('dragstart', (e) => e.preventDefault());
+
+  items.forEach((item, i) => {
+    item.addEventListener('click', (e) => {
+      if (!isMobileMode()) return;
+      if (suppressClick) {
+        e.preventDefault();
+        return;
+      }
+      const half = totalCount / 2;
+      let rel = mod(i - currentPos, totalCount);
+      if (rel > half) rel -= totalCount;
+
+      if (Math.abs(rel) >= 0.5) {
+        e.preventDefault();
+        currentPos = mod(currentPos + Math.round(rel), totalCount);
+        render();
+      }
+    });
+  });
+
+  slider.addEventListener('pointerdown', (e) => {
+    if (!isMobileMode()) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDragging = true;
+    suppressClick = false;
+    startX = e.clientX;
+    lastX = e.clientX;
+    lastTime = performance.now();
+    velocity = 0;
+    dragOffset = 0;
+    slider.classList.add('is-dragging');
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging || !isMobileMode()) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) suppressClick = true;
+
+    const now = performance.now();
+    const dt = Math.max(now - lastTime, 1);
+    velocity = (e.clientX - lastX) / dt;
+    lastX = e.clientX;
+    lastTime = now;
+
+    dragOffset = -dx / getStepWidth();
+    render();
+  });
+
+  function endDrag() {
+    if (!isDragging) return;
+    isDragging = false;
+    slider.classList.remove('is-dragging');
+
+    const step = getStepWidth();
+    const dx = lastX - startX;
+
+    let deltaSlides = 0;
+    if (Math.abs(dx) > 40 || Math.abs(velocity) > 0.35) {
+      deltaSlides = dx < 0 ? Math.max(1, Math.round(-dx / step)) : -Math.max(1, Math.round(dx / step));
+    }
+
+    currentPos = mod(currentPos + deltaSlides, totalCount);
+    dragOffset = 0;
+    render();
+
+    setTimeout(() => { suppressClick = false; }, 50);
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('resize', render);
+  render();
+});
