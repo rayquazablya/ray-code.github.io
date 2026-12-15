@@ -498,6 +498,27 @@ body {
     border-radius: 0px 0px 10px 10px;
 }
 
+.window-buttons {
+    padding: 5px;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-arrow-all {
+    height: 100%;
+    width: auto;
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0365327f07e26704860f4c1292812f8004/img/arrow-all.svg');
+}
+
+.button-pause {
+    height: 100%;
+    width: auto;
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0365327f07e26704860f4c1292812f8004/img/pause.svg');
+}
+
+
 .main-logo {
     color: var(--color-yellow) !important;
     font-family: var(--font-logo);
