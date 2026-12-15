@@ -282,6 +282,7 @@ body {
 .main-text {
     flex: 1 1 auto;
     min-width: 0;
+    align-self: center;
 }
 
 .main-blocks {
@@ -315,16 +316,16 @@ body {
 
 .block-window:nth-child(2) {
     position: absolute;
-    left: 40px;
-    top: 70px;
+    left: 70px;
+    top: 100px;
     rotate: 0deg;
     z-index: 2;
 }
 
 .block-window:nth-child(3) {
     position: absolute;
-    left: 80px;
-    top: 140px;
+    left: 140px;
+    top: 200px;
     rotate: 3deg;
     z-index: 3;
 }
@@ -360,13 +361,8 @@ body {
         flex: none;
         margin: 0 auto;
     }
-}
-
-/* Смартфоны: удобный горизонтальный свайп без наезда на края экрана */
-@media (max-width: 767px) {
-    .main-content__title {
-        padding-top: 90px;
-        gap: 24px;
+    .main-text {
+        align-self: auto;
     }
     .main-blocks {
         width: 100%;
@@ -377,6 +373,11 @@ body {
         padding: 8px 2px 12px;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
+        flex-flow: row-reverse;
+    }
+    .main-content__title {
+        padding-top: 90px;
+        gap: 24px;
     }
     .main-blocks::-webkit-scrollbar {
         display: none;
@@ -396,6 +397,11 @@ body {
     .block-window:hover {
         transform: none;
     }
+}
+
+/* Смартфоны: удобный горизонтальный свайп без наезда на края экрана */
+@media (max-width: 767px) {
+    
 }
 
 .window-circle-red {
