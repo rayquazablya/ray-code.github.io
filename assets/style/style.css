@@ -367,55 +367,71 @@ body {
         top: 120px;
     }
 }
+/* На десктопе скрываем дубли слайдов и точки */
+.block-window[data-clone="true"],
+.main-blocks-nav {
+    display: none;
+}
 
 @media (max-width: 991px) {
     .main-content__title {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 40px;
-    }
-    .main-blocks {
-        flex: none;
-        margin: 0 auto;
-    }
-    .main-text {
-        align-self: center;
-        text-align-last: center;
-    }
-    .main-blocks {
-        width: 100%;
-        min-height: auto;
-        display: flex;
-        gap: 20px;
-        overflow-x: auto;
-        padding: 0;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-    }
-    .main-content__title {
+        align-items: center;
         padding-top: 90px;
         gap: 20px;
     }
-    .main-blocks::-webkit-scrollbar {
-        display: none;
+    .main-text {
+        align-self: center;
+        text-align: center;
     }
-    .block-window,
-    .block-window:nth-child(1),
-    .block-window:nth-child(2),
-    .block-window:nth-child(3) {
+    .main-blocks {
         position: relative;
-        left: auto;
-        top: auto;
-        rotate: 0deg;
-        flex: 0 0 230px;
-        width: 230px;
-        scroll-snap-align: start;
+        flex: none;
+        width: 100%;
+        height: 280px;
+        min-height: 280px;
+        overflow: hidden;
+        cursor: grab;
+        user-select: none;
+        touch-action: pan-y;
+        margin: 0;
     }
-    .block-window:hover {
-        transform: none;
+    .main-blocks.is-dragging {
+        cursor: grabbing;
+    }
+    .main-blocks .block-window,
+    .main-blocks .block-window:nth-child(1),
+    .main-blocks .block-window:nth-child(2),
+    .main-blocks .block-window:nth-child(3) {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        rotate: 0deg;
+        width: min(280px, 68vw);
+        opacity: 0.42;
+        filter: saturate(0.75);
+        will-change: transform, opacity;
+        transition: var(--transition-base);
+    }
+    .main-blocks .block-window.is-active {
+        opacity: 1;
+        filter: saturate(1);
+        z-index: 3;
+    }
+    .main-blocks .block-window:not(.is-active) {
+        cursor: pointer;
+        z-index: 1;
     }
     .block-window_center {
         min-height: 130px;
+    }
+    .main-blocks-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: -10px;
     }
 }
 
