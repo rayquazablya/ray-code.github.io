@@ -269,10 +269,15 @@ body {
     display: flex;
 }
 
+.main-blocks {
+    position: relative;
+}
+
 .block-window_top {
     padding: 5px;
     display: flex;
     gap: 3px;
+    min-height: 30px;
 }
 
 .block-window {
