@@ -173,12 +173,12 @@ body {
     padding: 0 var(--pad-desktop);
 }
 
-.services-block {
+.services-block.pad {
     padding-top: 100px !important;
     background: linear-gradient(180deg, #00000000, #121212 15%, #121212 60%, #00000000 100%);
 }
 
-.prices-block {
+.prices-block.pad {
     padding-top: 200px !important;
     padding-bottom: 200px !important;
     background: linear-gradient(180deg, #00000000, #121212 30%, #121212 80%, #00000000 100%);
@@ -195,10 +195,18 @@ body {
         margin-top: 0px;
     }
     .reviews-block {
-        margin-top: 100px;
+        margin-top: 150px;
     }
     .page-block {
-        margin-top: 100px;
+        margin-top: 150px;
+    }
+    .services-block.pad {
+        padding-top: 150px !important;
+    }
+    
+    .prices-block.pad {
+        padding-top: 150px !important;
+        padding-bottom: 150px !important;
     }
 }
 
@@ -1270,7 +1278,7 @@ textarea.textarea-comment {
 }
 
 .portfolio-item.is-active .portfolio-glass {
-    transform: translateY(0px);
+    transform: translateY(1px);
 }
 
 .portfolio-title {
@@ -1575,9 +1583,6 @@ textarea.textarea-comment {
 }
 
 @media (max-width: 768px) {
-    #portfolio-page .portfolio-glass {
-        transform: translateY(0px);
-    }
     .case-modal__main-img {
         max-height: 280px;
         max-width: 100%;
@@ -2148,6 +2153,11 @@ a.dropdown-item:hover {
 }
 
 @media (max-width: 991px) {
+    .services-block.pad {
+        padding-top: 150px !important;
+        padding-bottom: 150px !important;
+        background: linear-gradient(180deg, #00000000, #121212 15%, #121212 85%, #00000000 100%) !important;
+    }
     .review-add .add-text {
         white-space: normal;
     }
@@ -2176,9 +2186,6 @@ a.dropdown-item:hover {
     }
     .contact-block {
         margin-top: 30px;
-    }
-    .main-content {
-        margin-bottom: 70px !important;
     }
     .h2,
     .request-block__title span,
