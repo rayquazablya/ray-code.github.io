@@ -162,6 +162,10 @@ body {
 }
 
 .body-cont {
+    margin-bottom: 100px;
+}
+
+div#home .body-cont {
     margin-bottom: 150px;
 }
 
@@ -194,16 +198,15 @@ body {
     .portfolio-block {
         margin-top: 0px;
     }
-    .reviews-block {
+    div#home .page-block {
         margin-top: 150px;
     }
     .page-block {
-        margin-top: 150px;
+        margin-top: 100px;
     }
     .services-block.pad {
         padding-top: 150px !important;
     }
-    
     .prices-block.pad {
         padding-top: 150px !important;
         padding-bottom: 150px !important;
@@ -716,7 +719,6 @@ body {
     border: 1px solid var(--color-text);
     background: none;
     color: var(--color-text) !important;
-    font-size: 20px;
     transition: var(--transition-base);
 }
 
@@ -724,7 +726,6 @@ body {
     border: 1px solid var(--color-text);
     background: var(--color-text);
     color: var(--color-bg) !important;
-    font-size: 20px;
     transition: var(--transition-base);
 }
 
