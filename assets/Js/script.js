@@ -1478,3 +1478,145 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', render);
   render();
 });
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const modalEl = document.getElementById('ModalVideoPlayer');
+  const modalVideo = document.getElementById('modal-player-video');
+  const cpPlay = document.getElementById('cp-play');
+  const cpSeek = document.getElementById('cp-seek');
+  const cpTime = document.getElementById('cp-time');
+  const cpMute = document.getElementById('cp-mute');
+  const cpFull = document.getElementById('cp-full');
+  const playerWrap = document.getElementById('custom-player');
+
+  const formatTime = (sec) => {
+    if (!Number.isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
+  // Настройка всех видео в .block-window (включая мобильные клоны)
+  document.querySelectorAll('.block-window').forEach((card) => {
+    const video = card.querySelector('video');
+    const pauseBtn = card.querySelector('.button-pause');
+    if (!video) return;
+
+    // Останавливаем после 1 просмотра, даже если в HTML остался loop
+    video.loop = false;
+    video.removeAttribute('loop');
+
+    const syncCardBtn = () => {
+      if (pauseBtn) pauseBtn.classList.toggle('is-paused', video.paused || video.ended);
+    };
+
+    video.addEventListener('play', syncCardBtn);
+    video.addEventListener('pause', syncCardBtn);
+    video.addEventListener('ended', () => {
+      video.pause();
+      syncCardBtn();
+    });
+
+    syncCardBtn();
+  });
+
+  // Делегирование кликов по кнопкам внутри .block-window
+  document.addEventListener('click', (e) => {
+    const pauseBtn = e.target.closest('.button-pause');
+    if (pauseBtn) {
+      e.stopPropagation();
+      const card = pauseBtn.closest('.block-window');
+      const video = card?.querySelector('video');
+      if (!video) return;
+
+      if (video.paused || video.ended) {
+        if (video.ended) video.currentTime = 0;
+        video.play();
+      } else {
+        video.pause();
+      }
+      return;
+    }
+
+    const expandBtn = e.target.closest('.button-arrow-all');
+    if (expandBtn) {
+      e.stopPropagation();
+      const card = expandBtn.closest('.block-window');
+      const cardVideo = card?.querySelector('video');
+      if (!cardVideo || !modalEl || !modalVideo) return;
+
+      const src = cardVideo.currentSrc || cardVideo.getAttribute('src');
+      if (src && modalVideo.getAttribute('src') !== src) {
+        modalVideo.src = src;
+      }
+
+      // Ставим мини-видео на паузу и запускаем в модалке со звуком
+      cardVideo.pause();
+      modalVideo.currentTime = 0;
+      modalVideo.muted = false;
+      cpMute?.classList.remove('is-muted');
+
+      if (window.bootstrap) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
+      modalVideo.play().catch(() => {});
+    }
+  });
+
+  // Логика кастомного плеера в модалке
+  if (modalVideo && modalEl) {
+    const syncModalPlay = () => {
+      cpPlay?.classList.toggle('is-paused', modalVideo.paused || modalVideo.ended);
+    };
+
+    const toggleModalPlay = () => {
+      if (modalVideo.paused || modalVideo.ended) {
+        if (modalVideo.ended) modalVideo.currentTime = 0;
+        modalVideo.play();
+      } else {
+        modalVideo.pause();
+      }
+    };
+
+    cpPlay?.addEventListener('click', toggleModalPlay);
+    modalVideo.addEventListener('click', toggleModalPlay);
+    modalVideo.addEventListener('play', syncModalPlay);
+    modalVideo.addEventListener('pause', syncModalPlay);
+    modalVideo.addEventListener('ended', syncModalPlay);
+
+    modalVideo.addEventListener('loadedmetadata', () => {
+      cpTime.textContent = `0:00 / ${formatTime(modalVideo.duration)}`;
+    });
+
+    modalVideo.addEventListener('timeupdate', () => {
+      if (!modalVideo.duration) return;
+      cpSeek.value = ((modalVideo.currentTime / modalVideo.duration) * 100).toFixed(1);
+      cpTime.textContent = `${formatTime(modalVideo.currentTime)} / ${formatTime(modalVideo.duration)}`;
+    });
+
+    cpSeek?.addEventListener('input', () => {
+      if (!modalVideo.duration) return;
+      modalVideo.currentTime = (cpSeek.value / 100) * modalVideo.duration;
+    });
+
+    cpMute?.addEventListener('click', () => {
+      modalVideo.muted = !modalVideo.muted;
+      cpMute.classList.toggle('is-muted', modalVideo.muted);
+    });
+
+    cpFull?.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        playerWrap?.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    modalEl.addEventListener('hidden.bs.modal', () => {
+      modalVideo.pause();
+    });
+  }
+});
