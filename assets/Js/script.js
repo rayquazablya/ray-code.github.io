@@ -1375,7 +1375,7 @@ document.addEventListener('DOMContentLoaded', () => {
         item.style.pointerEvents = '';
       }
 
-      const scale = Math.max(1, 1 - Math.min(absRel, 1.2) * 0.14);
+      const scale = Math.max(0.85, 1 - Math.min(absRel, 1) * 0.14);
       const xPx = rel * step;
 
       item.style.transform = `translate3d(calc(-50% + ${xPx}px), -50%, 0) scale(${scale})`;
