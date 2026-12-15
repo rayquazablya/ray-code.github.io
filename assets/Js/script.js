@@ -1332,7 +1332,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getStepWidth() {
-    return (items[0].offsetWidth || 260) + 12;
+    return (items[0].offsetWidth || 260) * 0.85;
   }
 
   function resetDesktopStyles() {
@@ -1375,10 +1375,11 @@ document.addEventListener('DOMContentLoaded', () => {
         item.style.pointerEvents = '';
       }
 
-      const scale = Math.max(0.85, 1 - Math.min(absRel, 1) * 0.14);
+      const scale = Math.max(0.86, 1 - Math.min(absRel, 1) * 0.14);
       const xPx = rel * step;
+      const rotateDeg = Math.max(-1, Math.min(1, rel)) * 3;
 
-      item.style.transform = `translate3d(calc(-50% + ${xPx}px), -50%, 0) scale(${scale})`;
+      item.style.transform = `translate3d(calc(-50% + ${xPx}px), -50%, 0) scale(${scale}) rotate(${rotateDeg.toFixed(2)}deg)`;
       item.classList.toggle('is-active', absRel < 0.5);
     });
 
