@@ -563,7 +563,7 @@ body {
 
 .custom-player {
     position: relative;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--color-bg);
     border: 1px solid var(--border-color);
@@ -571,7 +571,6 @@ body {
 
 .custom-player__video {
     width: 100%;
-    max-height: 70vh;
     display: block;
     cursor: pointer;
 }
@@ -579,19 +578,20 @@ body {
 .custom-player__controls {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
-    border-top: 1px solid var(--border-color);
+    gap: 5px;
+    padding: 10px 10px;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
 }
 
 .cp-btn {
     width: 34px;
     height: 34px;
     flex: 0 0 auto;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--color-text);
+    border-radius: 50%;
+    border: 0px solid var(--border-color);
+    color: #999999;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -599,32 +599,93 @@ body {
     transition: var(--transition-base);
 }
 
-.cp-btn:hover {
-    border-color: var(--color-yellow);
-    color: var(--color-yellow);
+.cp-btn:hover::before {
+    filter: invert(1);
 }
 
-.cp-play::before { content: "❚❚"; font-size: 12px; }
-.cp-play.is-paused::before { content: "▶"; font-size: 13px; }
-.cp-mute::before { content: "🔊"; font-size: 14px; }
-.cp-mute.is-muted::before { content: "🔇"; font-size: 14px; }
-.cp-full::before { content: "⛶"; font-size: 16px; }
+.cp-btn:active {
+    transform: scale(0.8);
+}
+
+.cp-btn.cp-play::before {
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/3f3b8eb523153ab75443323285951c9f890c2f83/img/pause.svg');
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    content: "";
+    width: 100%;
+    height: 100%;
+    filter: invert(0.7);
+}
+
+.cp-btn.cp-play.is-paused::before {
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/a3056c625a1f290ec2bf04c83513af1d99a7747b/img/play.svg');
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    content: "";
+    width: 100%;
+    height: 100%;
+    filter: invert(0.7);
+}
+
+.cp-btn.cp-mute::before {
+    content: "";
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/7d7c24b3bbdad501bba26f564e93b454cadcddb7/img/volum.svg');
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    content: "";
+    width: 100%;
+    height: 100%;
+    filter: invert(0.7);
+}
+
+.cp-mute.is-muted::before {
+    content: "";
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/7d7c24b3bbdad501bba26f564e93b454cadcddb7/img/volume-close.svg');
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    content: "";
+    width: 100%;
+    height: 100%;
+    filter: invert(0.7);
+}
+
+.cp-full::before {
+    content: "";
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/7d7c24b3bbdad501bba26f564e93b454cadcddb7/img/minimize-size.svg');
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    content: "";
+    width: 100%;
+    height: 100%;
+    filter: invert(0.7);
+}
 
 .cp-seek {
     flex: 1 1 auto;
-    accent-color: var(--color-pink);
+    accent-color: var(--color-red);
     cursor: pointer;
     height: 4px;
 }
 
 .cp-time {
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-size: 14px;
     color: var(--color-text-muted);
     white-space: nowrap;
+    height: 34px;
+    align-content: center;
+    padding: 0 10px;
+    border-radius: 50px;
 }
 
-
+.modal-header .btn-close {
+    right: 6px;
+    position: relative;
+}
 
 
 .main-logo {
