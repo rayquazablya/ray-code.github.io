@@ -288,8 +288,8 @@ body {
 }
 
 .block-window:hover {
-    rotate: 0deg;
-    transform: scale(1.1);
+    rotate: 0deg !important;
+    transform: scale(1.05);
     z-index: 5;
 }
 
