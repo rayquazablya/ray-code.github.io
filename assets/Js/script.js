@@ -1174,6 +1174,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 (() => {
   const mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35 };
+  let lastScrollY = window.scrollY;
+  let scrollVelocity = 0;
 
   // Подсветка за курсором
   window.addEventListener('pointermove', (e) => {
@@ -1183,12 +1185,21 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.style.setProperty('--my', e.clientY + 'px');
   }, { passive: true });
 
+  // Импульс движения при скролле
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    const delta = currentScrollY - lastScrollY;
+    lastScrollY = currentScrollY;
+    scrollVelocity += delta * 0.12;
+  }, { passive: true });
+
   // Частицы на Canvas
   const canvas = document.getElementById('particles-canvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
   let particles = [];
+  const connectDistance = 160;
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;
@@ -1200,6 +1211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       vx: (Math.random() - 0.5) * 0.45,
       vy: (Math.random() - 0.5) * 0.45,
       r: Math.random() * 1.8 + 0.8,
+      depth: Math.random() * 0.7 + 0.4,
       color: i % 3 === 0 ? '#ffca1b' : i % 3 === 1 ? '#ff0064' : '#ffffff'
     }));
   }
@@ -1210,13 +1222,19 @@ document.addEventListener('DOMContentLoaded', () => {
   function drawParticles() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // Плавное затухание инерции скролла
+    const currentShift = scrollVelocity;
+    scrollVelocity *= 0.88;
+    if (Math.abs(scrollVelocity) < 0.01) scrollVelocity = 0;
+
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
-      p.y += p.vy;
+      p.y += p.vy - currentShift * p.depth;
 
       if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      if (p.y < 0) p.y += canvas.height;
+      if (p.y > canvas.height) p.y -= canvas.height;
 
       const dxm = mouse.x - p.x;
       const dym = mouse.y - p.y;
@@ -1229,18 +1247,19 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
-      ctx.globalAlpha = 0.65;
+      ctx.globalAlpha = 0.75;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 130) {
+        if (dist < connectDistance) {
+          const alpha = 0.32 * (1 - dist / connectDistance);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.14 * (1 - dist / 130)).toFixed(3) + ')';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         }
       }
