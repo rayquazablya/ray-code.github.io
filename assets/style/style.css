@@ -515,6 +515,7 @@ body {
     background-repeat: no-repeat;
     background-position: center center;
     cursor: pointer;
+    transition: var(--transition-base);
 }
 
 .button-arrow-all {
@@ -526,11 +527,104 @@ body {
     background-repeat: no-repeat;
     background-position: center center;
     cursor: pointer;
+    transition: var(--transition-base);
 }
 
 .block-window_bottom:has(.window-buttons)::after {
     display: none;
 }
+
+.button-pause:hover,
+.button-arrow-all:hover {
+    filter: invert(1);
+}
+
+.button-pause.is-paused {
+    background-image: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-pause.is-paused::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 2px;
+    border-style: solid;
+    border-width: 5px 0 5px 9px;
+    border-color: transparent transparent transparent #000000;
+}
+
+#ModalVideoPlayer .modal-dialog {
+    max-width: min(900px, 94vw);
+}
+
+.custom-player {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--border-color);
+}
+
+.custom-player__video {
+    width: 100%;
+    max-height: 70vh;
+    display: block;
+    cursor: pointer;
+}
+
+.custom-player__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.cp-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-base);
+}
+
+.cp-btn:hover {
+    border-color: var(--color-yellow);
+    color: var(--color-yellow);
+}
+
+.cp-play::before { content: "❚❚"; font-size: 12px; }
+.cp-play.is-paused::before { content: "▶"; font-size: 13px; }
+.cp-mute::before { content: "🔊"; font-size: 14px; }
+.cp-mute.is-muted::before { content: "🔇"; font-size: 14px; }
+.cp-full::before { content: "⛶"; font-size: 16px; }
+
+.cp-seek {
+    flex: 1 1 auto;
+    accent-color: var(--color-pink);
+    cursor: pointer;
+    height: 4px;
+}
+
+.cp-time {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+
 
 
 .main-logo {
