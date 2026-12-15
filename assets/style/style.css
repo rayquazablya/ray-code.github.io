@@ -286,7 +286,7 @@ body {
     display: flex;
     gap: 3px;
     padding: 5px;
-    min-height: 30px;
+    min-height: 34px;
 }
 
 .main-content__title {
@@ -386,12 +386,12 @@ body {
         width: 100%;
         min-height: auto;
         display: flex;
-        gap: 12px;
+        gap: 20px;
         overflow-x: auto;
-        padding: 8px 2px 12px;
+        padding: 0;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
-        flex-flow: row-reverse;
+        justify-content: center;
     }
     .main-content__title {
         padding-top: 90px;
@@ -1463,6 +1463,10 @@ textarea.textarea-comment {
         height: 52vw;
         min-height: 0;
     }
+}
+
+.modal-content {
+    border-radius: var(--radius-md) !important;
 }
 
 #ModalPortfolioCase .modal-dialog {
