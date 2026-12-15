@@ -367,7 +367,7 @@ body {
         top: 120px;
     }
 }
-/* На десктопе скрываем дубли слайдов и точки */
+
 .block-window[data-clone="true"],
 .main-blocks-nav {
     display: none;
@@ -424,7 +424,7 @@ body {
         z-index: 1;
     }
     .block-window_center {
-        min-height: 130px;
+        min-height: 145px;
     }
     .main-blocks-nav {
         display: flex;
@@ -478,6 +478,7 @@ body {
 .block-window_bottom {
     font-weight: 600;
     max-height: 34px;
+    height: 34px;
     overflow: hidden;
     text-wrap: nowrap;
     position: relative;
