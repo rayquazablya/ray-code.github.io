@@ -452,6 +452,13 @@ body {
     width: 100%;
 }
 
+.block-window_center video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
 .block-window_bottom {
     font-weight: 600;
     max-height: 34px;
