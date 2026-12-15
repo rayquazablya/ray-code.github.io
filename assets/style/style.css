@@ -267,17 +267,21 @@ body {
     padding-top: 130px;
     color: var(--color-text);
     display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.main-text {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .main-blocks {
     position: relative;
-}
-
-.block-window_top {
-    padding: 5px;
-    display: flex;
-    gap: 3px;
-    min-height: 30px;
+    flex: 0 0 330px;
+    width: 330px;
+    min-height: 350px;
 }
 
 .block-window {
@@ -285,6 +289,7 @@ body {
     border-radius: var(--radius-sm);
     border: 1px solid #2b2b2b;
     box-shadow: var(--shadow-dropdown);
+    transition: var(--transition-base);
 }
 
 .block-window:hover {
@@ -295,27 +300,95 @@ body {
 
 .block-window:nth-child(1) {
     position: absolute;
+    left: 0;
+    top: 0;
     rotate: -3deg;
-    transition: var(--transition-base);
     z-index: 1;
 }
 
 .block-window:nth-child(2) {
     position: absolute;
-    rotate: 0deg;
-    transition: var(--transition-base);
-    z-index: 2;
     left: 40px;
     top: 70px;
+    rotate: 0deg;
+    z-index: 2;
 }
 
 .block-window:nth-child(3) {
     position: absolute;
-    rotate: 3deg;
-    transition: var(--transition-base);
-    z-index: 3;
     left: 80px;
     top: 140px;
+    rotate: 3deg;
+    z-index: 3;
+}
+
+/* Ноутбуки и средние экраны */
+@media (max-width: 1200px) {
+    .main-blocks {
+        flex: 0 0 290px;
+        width: 290px;
+        min-height: 310px;
+    }
+    .block-window {
+        width: 220px;
+    }
+    .block-window:nth-child(2) {
+        left: 35px;
+        top: 60px;
+    }
+    .block-window:nth-child(3) {
+        left: 70px;
+        top: 120px;
+    }
+}
+
+/* Планшеты: переносим карточки под заголовок и центрируем каскад */
+@media (max-width: 991px) {
+    .main-content__title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 36px;
+    }
+    .main-blocks {
+        flex: none;
+        margin: 0 auto;
+    }
+}
+
+/* Смартфоны: удобный горизонтальный свайп без наезда на края экрана */
+@media (max-width: 767px) {
+    .main-content__title {
+        padding-top: 90px;
+        gap: 24px;
+    }
+    .main-blocks {
+        width: 100%;
+        min-height: auto;
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 8px 2px 12px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+    .main-blocks::-webkit-scrollbar {
+        display: none;
+    }
+    .block-window,
+    .block-window:nth-child(1),
+    .block-window:nth-child(2),
+    .block-window:nth-child(3) {
+        position: relative;
+        left: auto;
+        top: auto;
+        rotate: 0deg;
+        flex: 0 0 230px;
+        width: 230px;
+        scroll-snap-align: start;
+    }
+    .block-window:hover {
+        transform: none;
+    }
 }
 
 .window-circle-red {
