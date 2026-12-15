@@ -162,7 +162,7 @@ body {
 }
 
 .body-cont {
-    margin-bottom: 100px;
+    margin-bottom: 150px;
 }
 
 ::selection {
@@ -173,15 +173,26 @@ body {
     padding: 0 var(--pad-desktop);
 }
 
+.services-block {
+    padding-top: 100px !important;
+    background: linear-gradient(180deg, #00000000, #121212 15%, #121212 60%, #00000000 100%);
+}
+
+.prices-block {
+    padding-top: 200px !important;
+    padding-bottom: 200px !important;
+    background: linear-gradient(180deg, #00000000, #121212 30%, #121212 80%, #00000000 100%);
+}
+
 @media (max-width: 1440px) {
     .pad {
         padding: 0 var(--pad-mobile) !important;
     }
     .main-content {
-        margin-bottom: 100px;
+        padding-bottom: 00px;
     }
     .portfolio-block {
-        margin-top: 100px;
+        margin-top: 0px;
     }
     .reviews-block {
         margin-top: 100px;
@@ -193,10 +204,10 @@ body {
 
 @media (min-width: 1441px) {
     div#home .portfolio-block {
-        margin-top: 200px !important;
+        margin-top: 0px !important;
     }
     div#home .main-content {
-        margin-bottom: 200px !important;
+        margin-bottom: 100px !important;
     }
     div#home.body-cont {
         margin-bottom: 200px !important;
@@ -850,10 +861,6 @@ textarea.textarea-comment {
 .contact-form-description {
     color: var(--color-text);
     font-size: 18px;
-}
-
-.prices-block {
-    margin-top: 200px;
 }
 
 .prices {
@@ -2095,10 +2102,6 @@ a.dropdown-item:hover {
     a.dropdown-item {
         font-size: 18px;
     }
-    .portfolio-block,
-    .prices-block {
-        margin-top: 70px;
-    }
     .prices-block__item:hover .item-price span {
         right: 0px;
     }
@@ -2176,10 +2179,6 @@ a.dropdown-item:hover {
     }
     .main-content {
         margin-bottom: 70px !important;
-    }
-    .request-block,
-    .portfolio-block {
-        margin-top: 70px;
     }
     .h2,
     .request-block__title span,
