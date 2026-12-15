@@ -330,7 +330,6 @@ body {
     z-index: 3;
 }
 
-/* Ноутбуки и средние экраны */
 @media (max-width: 1200px) {
     .main-blocks {
         flex: 0 0 290px;
@@ -350,7 +349,6 @@ body {
     }
 }
 
-/* Планшеты: переносим карточки под заголовок и центрируем каскад */
 @media (max-width: 991px) {
     .main-content__title {
         flex-direction: column;
@@ -362,7 +360,8 @@ body {
         margin: 0 auto;
     }
     .main-text {
-        align-self: auto;
+        align-self: center;
+        text-align-last: center;
     }
     .main-blocks {
         width: 100%;
@@ -397,11 +396,6 @@ body {
     .block-window:hover {
         transform: none;
     }
-}
-
-/* Смартфоны: удобный горизонтальный свайп без наезда на края экрана */
-@media (max-width: 767px) {
-    
 }
 
 .window-circle-red {
@@ -467,8 +461,8 @@ body {
 .main-content__title span,
 .main-content__title h1 {
     font-weight: 600;
-    font-size: 100px;
-    line-height: 100px;
+    font-size: 90px;
+    line-height: 90px;
 }
 
 .main-content__buttons {
@@ -2142,8 +2136,8 @@ a.dropdown-item:hover {
     }
     .main-content__title span,
     .main-content__title h1 {
-        font-size: 50px;
-        line-height: 50px;
+        font-size: 60px;
+        line-height: 60px;
     }
 }
 
