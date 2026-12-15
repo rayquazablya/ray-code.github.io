@@ -263,6 +263,13 @@ body {
     color: var(--color-text);
 }
 
+.block-window_top {
+    display: flex;
+    gap: 3px;
+    padding: 5px;
+    min-height: 30px;
+}
+
 .main-content__title {
     padding-top: 130px;
     color: var(--color-text);
