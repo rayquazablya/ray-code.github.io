@@ -391,7 +391,6 @@ body {
         padding: 0;
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
-        justify-content: center;
     }
     .main-content__title {
         padding-top: 90px;
