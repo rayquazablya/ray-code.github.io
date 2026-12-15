@@ -114,7 +114,7 @@
                         <div class="window-url-text"></div>
                       </div>
                       <div class="block-window_center">
-                        <video src="./img/document_5431478190130372158.mp4" autoplay loop muted playsinline preload="metadata"></video>
+                        <video src="./img/document_5431478190130372158.mp4" autoplay muted playsinline preload="metadata"></video>
                       </div>
                       <div class="block-window_bottom">
                         <div class="window-buttons">
@@ -538,6 +538,29 @@
             </div>
             </div>
 
+    </div>
+
+    <div class="modal fade" id="ModalVideoPlayer" tabindex="-1" aria-labelledby="ModalVideoPlayerLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="ModalVideoPlayerLabel">Видеопрезентация Ray Code</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="custom-player" id="custom-player">
+                        <video class="custom-player__video" id="modal-player-video" playsinline preload="metadata"></video>
+                        <div class="custom-player__controls glass">
+                            <button type="button" class="cp-btn cp-play" id="cp-play" aria-label="Воспроизвести / Пауза"></button>
+                            <input type="range" class="cp-seek" id="cp-seek" min="0" max="100" value="0" step="0.1" aria-label="Перемотка">
+                            <span class="cp-time" id="cp-time">0:00 / 0:00</span>
+                            <button type="button" class="cp-btn cp-mute" id="cp-mute" aria-label="Звук"></button>
+                            <button type="button" class="cp-btn cp-full" id="cp-full" aria-label="На весь экран"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
   <script src="assets/aos/aos.js"></script>
