@@ -506,16 +506,30 @@ body {
     justify-content: space-between;
 }
 
-.button-arrow-all {
-    height: 100%;
-    width: auto;
-    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0365327f07e26704860f4c1292812f8004/img/arrow-all.svg');
+.button-pause {
+    width: 24px;
+    background-size: contain;
+    background-image: url(https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0…/img/pause.svg);
+    filter: invert(0.7);
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    cursor: pointer;
 }
 
-.button-pause {
-    height: 100%;
-    width: auto;
-    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0365327f07e26704860f4c1292812f8004/img/pause.svg');
+.button-arrow-all {
+    background-image: url(https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0…/img/arrow-all.svg);
+    width: 24px;
+    background-size: contain;
+    filter: invert(0.7);
+    background-size: 15px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    cursor: pointer;
+}
+
+.block-window_bottom:has(.window-buttons)::after {
+    display: none;
 }
 
 
