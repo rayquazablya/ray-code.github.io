@@ -478,6 +478,7 @@ body {
 .main-logo {
     color: var(--color-yellow) !important;
     font-family: var(--font-logo);
+    text-shadow: 0 0 10px #ffd13970;
 }
 
 .main-content__title span,
