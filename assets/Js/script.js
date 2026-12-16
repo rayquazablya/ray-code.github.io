@@ -552,13 +552,40 @@ function showReviewsEmptyState(container) {
   container.appendChild(empty);
 }
 
+function toggleReviewSkeletons(container, show, count = 2) {
+  if (!container) return;
+  container.querySelectorAll('.reviews__item.is-skeleton').forEach((el) => el.remove());
+  if (!show) return;
+
+  for (let i = 0; i < count; i++) {
+    const skel = document.createElement('div');
+    skel.className = 'reviews__item is-skeleton';
+    skel.setAttribute('aria-hidden', 'true');
+    skel.innerHTML = `
+      <div class="review">
+        <div class="skeleton-line skeleton-line--sm skeleton-shimmer"></div>
+        <div class="skeleton-line skeleton-line--md skeleton-shimmer"></div>
+        <div class="skeleton-line skeleton-line--lg skeleton-shimmer"></div>
+        <div class="skeleton-line skeleton-line--md skeleton-shimmer" style="margin-top:auto;margin-bottom:0;"></div>
+      </div>
+    `;
+    container.appendChild(skel);
+  }
+}
+
 async function loadLatestReviews() {
   const container = document.querySelector('.reviews-block .reviews');
   const slots = document.querySelectorAll('[data-review-slot]');
 
+  if (container && !container.querySelector('.reviews__item.is-skeleton')) {
+    toggleReviewSkeletons(container, true, 2);
+  }
+
   try {
     const res = await fetch(REVIEWS_LATEST_URL);
     const data = await res.json();
+
+    toggleReviewSkeletons(container, false);
 
     if (!data.ok || !Array.isArray(data.reviews)) {
       throw new Error('Некорректный ответ сервера');
@@ -593,28 +620,9 @@ async function loadLatestReviews() {
     });
   } catch (err) {
     console.error('Не удалось загрузить отзывы:', err);
+    toggleReviewSkeletons(container, false);
     showReviewsEmptyState(container);
   }
-
-    function toggleReviewSkeletons(container, show, count = 2) {
-      if (!container) return;
-      container.querySelectorAll('.reviews__item.is-skeleton').forEach((el) => el.remove());
-      if (!show) return;
-    
-      for (let i = 0; i < count; i++) {
-        const skel = document.createElement('div');
-        skel.className = 'reviews__item is-skeleton';
-        skel.innerHTML = `
-          <div class="review">
-            <div class="skeleton-line skeleton-line--sm skeleton-shimmer"></div>
-            <div class="skeleton-line skeleton-line--md skeleton-shimmer"></div>
-            <div class="skeleton-line skeleton-line--lg skeleton-shimmer"></div>
-            <div class="skeleton-line skeleton-line--md skeleton-shimmer" style="margin-top:auto;margin-bottom:0;"></div>
-          </div>
-        `;
-        container.appendChild(skel);
-      }
-    }
 }
 
 function buildReviewCard(review) {
@@ -654,10 +662,13 @@ async function loadAllReviews() {
   if (!reviewsContainer) return;
 
   reviewsContainer.querySelectorAll('[data-review-slot]').forEach((el) => el.remove());
+  toggleReviewSkeletons(reviewsContainer, true, 4);
 
   try {
     const res = await fetch(REVIEWS_ALL_URL);
     const data = await res.json();
+
+    toggleReviewSkeletons(reviewsContainer, false);
 
     if (!data.ok || !Array.isArray(data.reviews)) {
       throw new Error('Некорректный ответ сервера');
@@ -673,28 +684,9 @@ async function loadAllReviews() {
     });
   } catch (err) {
     console.error('Не удалось загрузить отзывы:', err);
+    toggleReviewSkeletons(reviewsContainer, false);
     showReviewsEmptyState(reviewsContainer);
   }
-
-    function toggleReviewSkeletons(container, show, count = 2) {
-      if (!container) return;
-      container.querySelectorAll('.reviews__item.is-skeleton').forEach((el) => el.remove());
-      if (!show) return;
-    
-      for (let i = 0; i < count; i++) {
-        const skel = document.createElement('div');
-        skel.className = 'reviews__item is-skeleton';
-        skel.innerHTML = `
-          <div class="review">
-            <div class="skeleton-line skeleton-line--sm skeleton-shimmer"></div>
-            <div class="skeleton-line skeleton-line--md skeleton-shimmer"></div>
-            <div class="skeleton-line skeleton-line--lg skeleton-shimmer"></div>
-            <div class="skeleton-line skeleton-line--md skeleton-shimmer" style="margin-top:auto;margin-bottom:0;"></div>
-          </div>
-        `;
-        container.appendChild(skel);
-      }
-    }
 }
 
 
@@ -1662,45 +1654,33 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// 1. Прелоадер и запуск анимации первого экрана
-(() => {
-  document.body.classList.add('is-animating');
-  const loader = document.getElementById('page-loader');
-
-  const finishLoading = () => {
-    if (document.body.classList.contains('is-loaded')) return;
-    if (loader) loader.classList.add('is-hidden');
-    document.body.classList.remove('is-animating');
-    document.body.classList.add('is-loaded');
-  };
-
-  window.addEventListener('load', () => {
-    setTimeout(finishLoading, 180);
-  });
-
-  // Страховка на случай медленных сторонних ресурсов
-  setTimeout(finishLoading, 1500);
-})();
-
-// 2. Скелетоны для картинок и видео внутри .block-window_center
+// Скелетоны для картинок и видео внутри .block-window_center
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.block-window_center').forEach((wrap) => {
     const img = wrap.querySelector('img');
     const video = wrap.querySelector('video');
+    const done = () => wrap.classList.remove('is-loading');
 
     if (img) {
-      if (img.complete && img.naturalWidth > 0) return;
-      wrap.classList.add('is-loading');
-      const done = () => wrap.classList.remove('is-loading');
-      img.addEventListener('load', done, { once: true });
-      img.addEventListener('error', done, { once: true });
+      if (img.complete && img.naturalWidth > 0) {
+        done();
+      } else {
+        wrap.classList.add('is-loading');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      }
     } else if (video) {
-      if (video.readyState >= 2) return;
-      wrap.classList.add('is-loading');
-      const done = () => wrap.classList.remove('is-loading');
-      video.addEventListener('loadeddata', done, { once: true });
-      video.addEventListener('error', done, { once: true });
+      if (video.readyState >= 2) {
+        done();
+      } else {
+        wrap.classList.add('is-loading');
+        video.addEventListener('loadeddata', done, { once: true });
+        video.addEventListener('canplay', done, { once: true });
+        video.addEventListener('error', done, { once: true });
+        setTimeout(done, 3500);
+      }
+    } else {
+      done();
     }
   });
 });
-
