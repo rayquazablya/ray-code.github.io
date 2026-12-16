@@ -234,7 +234,7 @@ div#home.body-cont {
     .body-cont {
         margin-bottom: 100px;
     }
-    .reviews-block {
+    div#home .reviews-block {
         margin-top: 100px;
     }
     .heading {
