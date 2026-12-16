@@ -376,6 +376,12 @@ div#home.body-cont {
 }
 
 @media (max-width: 991px) {
+    span.nav-link {
+        position: absolute;
+        bottom: 70px;
+        width: 100%;
+        text-align: center;
+    }
     .main-content__title {
         flex-direction: column;
         align-items: center;
