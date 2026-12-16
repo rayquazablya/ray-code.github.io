@@ -10,9 +10,9 @@
 
 :root {
     /* Шрифты */
-    --font-main: 'Montserrat', sans-serif;
-    --font-logo: 'Zen Dots', sans-serif;
-    --font-display: 'MegaSans-Bold', sans-serif;
+    --font-main: 'Montserrat';
+    --font-logo: 'Zen Dots';
+    --font-display: 'MegaSans-Bold';
 
     /* Базовые фоны */
     --color-bg: #000000;
