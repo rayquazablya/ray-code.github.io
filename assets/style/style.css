@@ -207,7 +207,7 @@ div#home.body-cont {
         padding-top: 150px !important;
         padding-bottom: 150px !important;
     }
-    .reviews-block {
+    div#home .reviews-block {
         margin-top: 150px;
     }
 }
@@ -2382,7 +2382,7 @@ a.dropdown-item:hover {
         padding-top: 100px !important;
         padding-bottom: 100px !important;
     }
-    .reviews-block {
+    div#home .reviews-block {
         margin-top: 100px;
     }
     div#home.body-cont {
