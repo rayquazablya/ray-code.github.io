@@ -569,6 +569,7 @@ div#home.body-cont {
     overflow: hidden;
     background: var(--color-bg);
     border: 1px solid var(--border-color);
+    align-content: center;
 }
 
 .custom-player__video {
@@ -672,6 +673,7 @@ div#home.body-cont {
     accent-color: var(--color-red);
     cursor: pointer;
     height: 4px;
+    min-width: 0px;
 }
 
 .cp-time {
