@@ -163,10 +163,12 @@ body {
 
 .body-cont {
     margin-bottom: 100px;
+    margin-top: 100px;
 }
 
 div#home.body-cont {
     margin-bottom: 150px !important;
+    margin-top: 0 !important;
 }
 
 ::selection {
@@ -197,12 +199,6 @@ div#home.body-cont {
     }
     .portfolio-block {
         margin-top: 0px;
-    }
-    div#home .page-block {
-        margin-top: 150px;
-    }
-    .page-block {
-        margin-top: 100px;
     }
     .services-block.pad {
         padding-top: 150px !important;
