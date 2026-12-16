@@ -658,7 +658,7 @@ div#home.body-cont {
 
 .cp-full::before {
     content: "";
-    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/7d7c24b3bbdad501bba26f564e93b454cadcddb7/img/minimize-size.svg');
+    background-image: url('https://raw.githubusercontent.com/rayquazablya/ray-code.github.io/baaacb0365327f07e26704860f4c1292812f8004/img/arrow-all.svg');
     background-size: 15px;
     background-repeat: no-repeat;
     background-position: center center;
