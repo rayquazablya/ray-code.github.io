@@ -2374,9 +2374,19 @@ a.dropdown-item:hover {
 
 @media (max-width: 991px) {
     .services-block.pad {
-        padding-top: 150px !important;
-        padding-bottom: 150px !important;
+        padding-top: 100px !important;
+        padding-bottom: 100px !important;
         background: linear-gradient(180deg, #00000000, #121212 15%, #121212 85%, #00000000 100%) !important;
+    }
+    .prices-block.pad {
+        padding-top: 100px !important;
+        padding-bottom: 100px !important;
+    }
+    .reviews-block {
+        margin-top: 100px;
+    }
+    div#home.body-cont {
+        margin-bottom: 100px !important;
     }
     .review-add .add-text {
         white-space: normal;
