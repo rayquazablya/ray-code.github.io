@@ -595,6 +595,26 @@ async function loadLatestReviews() {
     console.error('Не удалось загрузить отзывы:', err);
     showReviewsEmptyState(container);
   }
+
+    function toggleReviewSkeletons(container, show, count = 2) {
+      if (!container) return;
+      container.querySelectorAll('.reviews__item.is-skeleton').forEach((el) => el.remove());
+      if (!show) return;
+    
+      for (let i = 0; i < count; i++) {
+        const skel = document.createElement('div');
+        skel.className = 'reviews__item is-skeleton';
+        skel.innerHTML = `
+          <div class="review">
+            <div class="skeleton-line skeleton-line--sm skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--md skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--lg skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--md skeleton-shimmer" style="margin-top:auto;margin-bottom:0;"></div>
+          </div>
+        `;
+        container.appendChild(skel);
+      }
+    }
 }
 
 function buildReviewCard(review) {
@@ -655,6 +675,26 @@ async function loadAllReviews() {
     console.error('Не удалось загрузить отзывы:', err);
     showReviewsEmptyState(reviewsContainer);
   }
+
+    function toggleReviewSkeletons(container, show, count = 2) {
+      if (!container) return;
+      container.querySelectorAll('.reviews__item.is-skeleton').forEach((el) => el.remove());
+      if (!show) return;
+    
+      for (let i = 0; i < count; i++) {
+        const skel = document.createElement('div');
+        skel.className = 'reviews__item is-skeleton';
+        skel.innerHTML = `
+          <div class="review">
+            <div class="skeleton-line skeleton-line--sm skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--md skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--lg skeleton-shimmer"></div>
+            <div class="skeleton-line skeleton-line--md skeleton-shimmer" style="margin-top:auto;margin-bottom:0;"></div>
+          </div>
+        `;
+        container.appendChild(skel);
+      }
+    }
 }
 
 
@@ -1620,3 +1660,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+
+// 1. Прелоадер и запуск анимации первого экрана
+(() => {
+  document.body.classList.add('is-animating');
+  const loader = document.getElementById('page-loader');
+
+  const finishLoading = () => {
+    if (document.body.classList.contains('is-loaded')) return;
+    if (loader) loader.classList.add('is-hidden');
+    document.body.classList.remove('is-animating');
+    document.body.classList.add('is-loaded');
+  };
+
+  window.addEventListener('load', () => {
+    setTimeout(finishLoading, 180);
+  });
+
+  // Страховка на случай медленных сторонних ресурсов
+  setTimeout(finishLoading, 1500);
+})();
+
+// 2. Скелетоны для картинок и видео внутри .block-window_center
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.block-window_center').forEach((wrap) => {
+    const img = wrap.querySelector('img');
+    const video = wrap.querySelector('video');
+
+    if (img) {
+      if (img.complete && img.naturalWidth > 0) return;
+      wrap.classList.add('is-loading');
+      const done = () => wrap.classList.remove('is-loading');
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    } else if (video) {
+      if (video.readyState >= 2) return;
+      wrap.classList.add('is-loading');
+      const done = () => wrap.classList.remove('is-loading');
+      video.addEventListener('loadeddata', done, { once: true });
+      video.addEventListener('error', done, { once: true });
+    }
+  });
+});
+
