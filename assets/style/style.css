@@ -165,8 +165,8 @@ body {
     margin-bottom: 100px;
 }
 
-div#home .body-cont {
-    margin-bottom: 150px;
+div#home.body-cont {
+    margin-bottom: 150px !important;
 }
 
 ::selection {
@@ -210,6 +210,9 @@ div#home .body-cont {
     .prices-block.pad {
         padding-top: 150px !important;
         padding-bottom: 150px !important;
+    }
+    .reviews-block {
+        margin-top: 150px;
     }
 }
 
@@ -709,6 +712,7 @@ div#home .body-cont {
     padding-top: 70px;
     justify-content: center;
     gap: 20px;
+    font-size: 20px;
 }
 
 .main-content__buttons .button {
@@ -1201,6 +1205,7 @@ textarea.textarea-comment {
     justify-content: center;
     width: 100%;
     margin-top: 20px;
+    font-size: 20px;
 }
 
 .prices-more-btn {
